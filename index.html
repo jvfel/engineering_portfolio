@@ -555,7 +555,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
   });
 
   /* ---- Visualizador 3D: um único contexto WebGL fora da tela, copiado para o canvas de cada projeto ---- */
-  var glc=document.createElement('canvas'), gl=null, uR, uS, uC, glOK=null;
+  var glc=document.createElement('canvas'), gl=null, uR, uS, uC, uA, glOK=null;
   var COL=[[.105,.165,.227],[.184,.373,.702],[.576,.631,.69],[.816,.541,.18]];
   function initGL(){
     if(glOK!==null) return glOK;
@@ -564,10 +564,10 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
     function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s}
     var p=gl.createProgram();
     gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nlayout(location=0) in vec3 a;uniform mat3 uR;uniform vec3 uS;out vec3 vp;void main(){vec3 p=uR*a;vp=p;gl_Position=vec4(p*uS,1.);}'));
-    gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;in vec3 vp;uniform vec3 uC;out vec4 o;void main(){vec3 n=normalize(cross(dFdx(vp),dFdy(vp)));float d=abs(dot(n,normalize(vec3(.3,.75,.6))));o=vec4(uC*(.5+.62*d)+.05*d,1.);}'));
+    gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;in vec3 vp;uniform vec3 uC;uniform float uA;out vec4 o;void main(){vec3 n=normalize(cross(dFdx(vp),dFdy(vp)));float d=abs(dot(n,normalize(vec3(.3,.75,.6))));o=vec4((uC*(.5+.62*d)+.05*d)*uA,uA);}'));
     gl.linkProgram(p);
     if(!gl.getProgramParameter(p,gl.LINK_STATUS)) return glOK=false;
-    gl.useProgram(p); uR=gl.getUniformLocation(p,'uR'); uS=gl.getUniformLocation(p,'uS'); uC=gl.getUniformLocation(p,'uC');
+    gl.useProgram(p); uR=gl.getUniformLocation(p,'uR'); uS=gl.getUniformLocation(p,'uS'); uC=gl.getUniformLocation(p,'uC'); uA=gl.getUniformLocation(p,'uA');
     gl.enable(gl.DEPTH_TEST); gl.clearColor(0,0,0,0);
     return glOK=true;
   }
@@ -576,7 +576,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
     o.st=1;
     if(!initGL()){o.st=-1;o.hero.querySelector('.m3d-hint').textContent='3D view needs WebGL 2';return}
     fetch(o.url).then(function(r){return r.json()}).then(function(d){
-      o.half=d.half;
+      o.half=d.half; o.alpha=d.alpha||{};
       o.chunks=d.chunks.map(function(c){
         var vao=gl.createVertexArray(); gl.bindVertexArray(vao);
         var vb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,new Int16Array(bytes(c.p)),gl.STATIC_DRAW);
@@ -600,10 +600,19 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
     var rh=Math.hypot(o.half[0],o.half[2]), ey=o.half[1]*cp+rh*Math.abs(sp), asp=w/h;
     var k=.93*Math.min(asp/rh,1/ey);
     gl.uniform3f(uS,k/asp,k,-.45);
-    for(var i=0;i<o.chunks.length;i++){
-      var ch=o.chunks[i]; gl.bindVertexArray(ch.vao);
-      for(var j=0;j<ch.groups.length;j++){var g=ch.groups[j],cc=COL[g[0]];gl.uniform3f(uC,cc[0],cc[1],cc[2]);gl.drawElements(gl.TRIANGLES,g[2],gl.UNSIGNED_SHORT,g[1]*2)}
+    /* primeiro os grupos opacos; depois os translúcidos, sem escrever profundidade, para o interior aparecer */
+    for(var pass=0;pass<2;pass++){
+      if(pass){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)}
+      for(var i=0;i<o.chunks.length;i++){
+        var ch=o.chunks[i]; gl.bindVertexArray(ch.vao);
+        for(var j=0;j<ch.groups.length;j++){
+          var g=ch.groups[j],cc=COL[g[0]],al=o.alpha[g[0]]||1;
+          if((al<1)!==!!pass) continue;
+          gl.uniform3f(uC,cc[0],cc[1],cc[2]); gl.uniform1f(uA,al); gl.drawElements(gl.TRIANGLES,g[2],gl.UNSIGNED_SHORT,g[1]*2);
+        }
+      }
     }
+    gl.disable(gl.BLEND); gl.depthMask(true);
     var ctx=cv.getContext('2d'); ctx.clearRect(0,0,w,h); ctx.drawImage(glc,0,0);
   }
   function view3d(o,q){
