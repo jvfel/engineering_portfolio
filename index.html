@@ -831,6 +831,8 @@ a{text-underline-offset:3px}
 footer{border-top:1px solid var(--ink);font:400 .88rem/1.5 var(--body)}
 .pin .rail{display:none}
 .pin .proj.wide .desc,.pin .proj.flip.wide .desc{left:12px;right:12px;width:auto;max-height:none;max-width:none}
+.desc>dl.facts:first-child{margin-top:-16px;border-top:0}
+.pin .desc>dl.facts:first-child{margin-top:-14px}
 .pin .nextp{top:60px;bottom:auto}
 .pin .totop{top:100px;bottom:auto}
 
@@ -975,7 +977,16 @@ footer{border-top:1px solid var(--ink);font:400 .88rem/1.5 var(--body)}
         var sc=(.38+.62*g)*(1-.4*sp)*(1-.4*m), dir=o.flip?1:-1;
         if(o.url) sc=(.45+.55*g)*(1-.36*sp);   /* modelos 3D ficam maiores ao lado do texto */
         if(o.wide) sc=(.5+.5*g)*(1-.08*sp);     /* modelo largo: fica quase do tamanho da tela, com os dados embaixo */
-        o.hero.style.transform='translate(-50%,-50%) translate3d('+(o.wide?0:dir*.24*vw*sp).toFixed(1)+'px,'+(o.wide?-.07*vh*sp:-.25*vh*m).toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
+        /* o modelo nunca sai da prancha: cabe na faixa livre ao lado do carimbo e é centrado nela */
+        var bw=o.hero.offsetWidth||1, bh=o.hero.offsetHeight||1, Hs=vh-B, M=26, tx=0;
+        var capV=2*Math.min(.42*Hs-M,.58*Hs-100)/bh, cap0=Math.min((vw-2*M)/bw,capV);
+        if(o.wide){ sc=Math.min(sc,Math.min((vw-2*M)/bw,2*Math.min(.42*Hs-M-110*sp,.58*Hs-100)/bh)); }
+        else{
+          var dw=Math.min(.40*vw,540)+12, free=vw-dw-2*M, cap1=Math.min(free/bw,capV);
+          sc=Math.min(sc,cap0+(cap1-cap0)*sp);
+          tx=((dir>0?dw+M+free/2:M+free/2)-vw/2)*sp;
+        }
+        o.hero.style.transform='translate(-50%,-50%) translate3d('+tx.toFixed(1)+'px,'+(o.wide?-.07*vh*sp:-.25*vh*m).toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
         o.desc.style.opacity=sp.toFixed(3);
         o.desc.style.transform=o.wide?'translate3d(0,'+((1-sp)*.05*vh).toFixed(1)+'px,0)':'translate3d('+(-dir*(1-sp)*.07*vw).toFixed(1)+'px,0,0)';
         for(var j=0;j<o.fig.length;j++){
