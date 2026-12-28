@@ -166,6 +166,10 @@ body{padding-top:46px}
 .legend li{display:flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;display:block;background:var(--c)}
 .pin .proj.nofigs{height:270vh}
+.pin .wide .hero{width:min(95vw,calc(76vh * var(--ar)))}
+.pin .wide .desc,.pin .flip.wide .desc{top:auto;bottom:4vh;left:4vw;right:4vw;width:auto;display:block}
+.pin .wide .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:0}
+.pin .wide .facts div{grid-template-columns:minmax(0,1fr);gap:2px}
 .pin .gal .phead{position:static;max-width:1240px}
 .rail{display:none}
 .pin .rail{display:flex;flex-direction:column;gap:2px;position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:5}
@@ -175,7 +179,7 @@ body{padding-top:46px}
 </style>
 <main>
 <div class="pane on" id="pane-steel">
-<section class="proj  nofigs" id="school-structure-1" style="--ar:1.6000">
+<section class="proj  nofigs " id="school-structure-1" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">01</span> Steel structure · Building</p>
@@ -192,7 +196,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs" id="school-structure-2" style="--ar:1.6000">
+<section class="proj flip nofigs " id="school-structure-2" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">02</span> Steel structure · Building</p>
@@ -209,7 +213,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs" id="multi-storey-building-1" style="--ar:1.6000">
+<section class="proj  nofigs " id="multi-storey-building-1" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">03</span> Steel structure · Building</p>
@@ -226,7 +230,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs" id="multi-storey-building-2" style="--ar:1.6000">
+<section class="proj flip nofigs " id="multi-storey-building-2" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">04</span> Steel structure · Building</p>
@@ -243,7 +247,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs" id="crown" style="--ar:1.6000">
+<section class="proj  nofigs " id="crown" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">05</span> Steel structure · Façade</p>
@@ -260,7 +264,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs" id="facade-frame" style="--ar:1.6000">
+<section class="proj flip nofigs " id="facade-frame" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">06</span> Steel structure · Façade</p>
@@ -277,7 +281,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs" id="pergola" style="--ar:1.5629">
+<section class="proj  nofigs " id="pergola" style="--ar:1.5629">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">07</span> Steel structure · Roof</p>
@@ -294,7 +298,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs" id="truss-roof" style="--ar:1.6000">
+<section class="proj flip nofigs " id="truss-roof" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">08</span> Steel structure · Roof</p>
@@ -311,7 +315,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs" id="light-steel" style="--ar:1.6000">
+<section class="proj  nofigs " id="light-steel" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">09</span> Steel structure · Cold-formed</p>
@@ -328,7 +332,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs" id="platform" style="--ar:1.6000">
+<section class="proj flip nofigs " id="platform" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">10</span> Steel structure · Industrial</p>
@@ -345,7 +349,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs" id="warehouse-1" style="--ar:1.6000">
+<section class="proj  nofigs " id="warehouse-1" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">11</span> Steel structure · Warehouse</p>
@@ -362,7 +366,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs" id="warehouse-14" style="--ar:1.6000">
+<section class="proj flip nofigs " id="warehouse-14" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">12</span> Steel structure · Warehouse</p>
@@ -379,7 +383,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs" id="warehouse-15" style="--ar:1.6000">
+<section class="proj  nofigs " id="warehouse-15" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">13</span> Steel structure · Warehouse</p>
@@ -396,7 +400,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs" id="pipe-bridge" style="--ar:1.2495">
+<section class="proj flip nofigs " id="pipe-bridge" style="--ar:1.2495">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">14</span> Steel structure · Water infrastructure</p>
@@ -414,7 +418,7 @@ body{padding-top:46px}
   </div>
 </section></div>
 <div class="pane" id="pane-bridges">
-<section class="proj  nofigs" id="footbridge" style="--ar:1.6000">
+<section class="proj  nofigs " id="footbridge" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">01</span> Steel structure · Footbridge</p>
@@ -442,7 +446,7 @@ body{padding-top:46px}
   <p class="lead"><span>A range of tanks and shafts: pumping stations with several circular shafts, deep shaft walls, cover slabs, and a ground tank on a pile grid with a domed roof. Project and client data have been removed from the drawings.</span></p>
   <div class="prints"><figure><img src="img/print-1.webp" alt="Pumping station with three shafts, plan views" loading="lazy"><figcaption>Pumping station with three shafts, plan views</figcaption></figure><figure><img src="img/print-6.webp" alt="Circular tank base slab on a pile grid, plan" loading="lazy"><figcaption>Circular tank base slab on a pile grid, plan</figcaption></figure><figure><img src="img/print-7.webp" alt="Circular tank, pile layout plan" loading="lazy"><figcaption>Circular tank, pile layout plan</figcaption></figure><figure><img src="img/print-8.webp" alt="Ground tank with a domed roof on piles, section" loading="lazy"><figcaption>Ground tank with a domed roof on piles, section</figcaption></figure><figure><img src="img/print-2.webp" alt="Pumping station, sections" loading="lazy"><figcaption>Pumping station, sections</figcaption></figure><figure><img src="img/print-3.webp" alt="Shaft reinforcement" loading="lazy"><figcaption>Shaft reinforcement</figcaption></figure><figure><img src="img/print-4.webp" alt="Deep shaft wall reinforcement" loading="lazy"><figcaption>Deep shaft wall reinforcement</figcaption></figure><figure><img src="img/print-5.webp" alt="Cover slab and beam reinforcement" loading="lazy"><figcaption>Cover slab and beam reinforcement</figcaption></figure></div>
 </section>
-<section class="proj flip nofigs" id="pumping-station-1" style="--ar:0.6393">
+<section class="proj flip nofigs " id="pumping-station-1" style="--ar:0.6393">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">02</span> Reinforced concrete · Sanitation</p>
@@ -459,7 +463,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs" id="pumping-station-2" style="--ar:1.8405">
+<section class="proj  nofigs " id="pumping-station-2" style="--ar:1.8405">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">03</span> Reinforced concrete · Sanitation</p>
@@ -477,13 +481,13 @@ body{padding-top:46px}
   </div>
 </section></div>
 <div class="pane" id="pane-bim">
-<section class="proj  nofigs" id="port-buildings" style="--ar:1.6000">
+<section class="proj  nofigs wide" id="port-buildings" style="--ar:2.9000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">01</span> BIM · Revit model</p>
       <h2>Port buildings</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-08.json"><canvas role="img" aria-label="3D view of the Port buildings Revit model"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-08.json" data-yaw0="1.0" data-span="1.15"><canvas role="img" aria-label="3D view of the Port buildings Revit model"></canvas><span class="m3d-hint">Drag to rotate</span></div>
     <div class="desc">
       
       
@@ -494,7 +498,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs" id="port-module" style="--ar:1.6000">
+<section class="proj flip nofigs " id="port-module" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">02</span> BIM · Revit model</p>
@@ -511,7 +515,7 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs" id="revit-model-3" style="--ar:1.6000">
+<section class="proj  nofigs " id="revit-model-3" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">03</span> BIM · Revit model</p>
@@ -551,7 +555,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
     var h=s.querySelector('.hero');
     return {el:s,hero:h,desc:s.querySelector('.desc'),figs:s.querySelector('.figs'),
       fig:[].slice.call(s.querySelectorAll('.fig')),flip:s.classList.contains('flip'),on:null,last:'',
-      pane:s.closest('.pane').id.slice(5),url:h.dataset.model||'',cv:h.querySelector('canvas'),st:0,chunks:null,half:null,uy:0,up:0,dirty:false,k3:''};
+      pane:s.closest('.pane').id.slice(5),url:h.dataset.model||'',yaw0:parseFloat(h.dataset.yaw0)||.55,span:parseFloat(h.dataset.span)||4.2,wide:s.classList.contains('wide'),cv:h.querySelector('canvas'),st:0,chunks:null,half:null,uy:0,up:0,dirty:false,k3:''};
   });
 
   /* ---- Visualizador 3D: um único contexto WebGL fora da tela, copiado para o canvas de cada projeto ---- */
@@ -620,7 +624,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
     if(!o.url||o.st<0) return;
     if(o.st===0){load(o);return}
     if(o.st!==2) return;
-    var yaw=.55+q*4.2+o.uy, pitch=Math.max(-.2,Math.min(1.2,.42+o.up));
+    var yaw=o.yaw0+q*o.span+o.uy, pitch=Math.max(-.2,Math.min(1.2,.42+o.up));
     var key=yaw.toFixed(3)+pitch.toFixed(3)+o.cv.clientWidth;
     if(key===o.k3&&!o.dirty) return;
     o.k3=key; o.dirty=false; render(o,yaw,pitch);
@@ -670,9 +674,10 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
         if(key===o.last) continue; o.last=key;
         var sc=(.38+.62*g)*(1-.4*sp)*(1-.4*m), dir=o.flip?1:-1;
         if(o.url) sc=(.45+.55*g)*(1-.36*sp);   /* modelos 3D ficam maiores ao lado do texto */
-        o.hero.style.transform='translate(-50%,-50%) translate3d('+(dir*.24*vw*sp).toFixed(1)+'px,'+(-.25*vh*m).toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
+        if(o.wide) sc=(.5+.5*g)*(1-.08*sp);     /* modelo largo: fica quase do tamanho da tela, com os dados embaixo */
+        o.hero.style.transform='translate(-50%,-50%) translate3d('+(o.wide?0:dir*.24*vw*sp).toFixed(1)+'px,'+(o.wide?-.07*vh*sp:-.25*vh*m).toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
         o.desc.style.opacity=sp.toFixed(3);
-        o.desc.style.transform='translate3d('+(-dir*(1-sp)*.07*vw).toFixed(1)+'px,0,0)';
+        o.desc.style.transform=o.wide?'translate3d(0,'+((1-sp)*.05*vh).toFixed(1)+'px,0)':'translate3d('+(-dir*(1-sp)*.07*vw).toFixed(1)+'px,0,0)';
         for(var j=0;j<o.fig.length;j++){
           var mj=ez((m-j*.08)/(1-.24));                 /* entrada escalonada */
           o.fig[j].style.opacity=mj.toFixed(3);
