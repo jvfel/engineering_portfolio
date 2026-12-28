@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>João Feltrin structural portfolio</title>
-<meta name="claude:search" content="Structural engineering portfolio of João Feltrin. Tabs for steel structures, bridges, tanks and shafts, and BIM management. Steel structures are rotating 3D models that grow and shrink as you scroll and makes room for the description, design data and analysis figures. Off-white page with dark text, scrollytelling.">
+<meta name="claude:search" content="BIM and structural engineering portfolio of João Feltrin. Tabs for BIM management, steel structures, bridges, and tanks and shafts. Steel structures are rotating 3D models that grow and shrink as you scroll and makes room for the description, design data and analysis figures. Off-white page with dark text, scrollytelling.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -40,6 +40,14 @@ h1,h2{font-family:var(--display);font-weight:700;text-transform:uppercase;line-h
 .top h1 em{font-style:normal;color:var(--accent)}
 .kicker{font:500 .8rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
 .bio{max-width:52ch;margin:22px 0 0;color:var(--ink)}
+.links{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font:400 .8rem/1.3 var(--mono);color:var(--mute)}
+.links a{font:500 .76rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ink);padding:10px 14px;color:var(--ink);background:var(--paper)}
+.links a:hover{background:var(--ink);color:var(--paper)}
+.role{margin-top:26px;max-width:56ch}
+.role h2{font:600 1.25rem/1 var(--display);margin:0 0 8px}
+.role ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);columns:2;column-gap:28px}
+.role li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.35}
+@media (max-width:560px){.role ul{columns:1}}
 .hint{font:500 .78rem/1.4 var(--mono);color:var(--mute);margin:22px 0 0;letter-spacing:.04em}
 .cue{position:fixed;left:50%;bottom:18px;z-index:6;translate:-50% 0;background:var(--paper);display:inline-flex;align-items:center;gap:12px;padding:11px 16px;border:1.5px solid var(--ink);text-decoration:none;transition:opacity .3s,visibility .3s;font:500 .78rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .cue:hover{background:var(--ink);color:var(--paper)}
@@ -53,7 +61,9 @@ h1,h2{font-family:var(--display);font-weight:700;text-transform:uppercase;line-h
 .totop i{width:8px;height:8px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-top:4px}
 .bar{position:fixed;top:0;left:0;right:0;height:46px;z-index:7;background:var(--paper);border-bottom:1.5px solid var(--ink);display:flex;align-items:stretch;justify-content:space-between;gap:16px;padding:0 clamp(16px,5vw,72px)}
 .bar .who{display:flex;align-items:center;font:700 1.15rem/1 var(--display);text-transform:uppercase;text-decoration:none;white-space:nowrap}
-.tabs{display:flex;gap:2px;overflow-x:auto;min-width:0}
+.tabs{display:flex;gap:2px;overflow-x:auto;min-width:0;margin-left:auto}
+.bar .cta{align-self:center;font:500 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ink);padding:8px 10px;white-space:nowrap}
+.bar .cta:hover{background:var(--ink);color:var(--paper)}
 .tabs a{display:flex;align-items:center;padding:0 14px;font:500 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
 .tabs a::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;animation:dot 1.6s ease-in-out infinite}
 .tabs a.on::before,.tabs a.seen::before{display:none}
@@ -63,7 +73,7 @@ h1,h2{font-family:var(--display);font-weight:700;text-transform:uppercase;line-h
 .tabs a.on{color:var(--accent);border-bottom-color:var(--accent)}
 @media (max-width:720px){
   .bar{padding:0;gap:0}
-  .bar .who{display:none}
+  .bar .who,.bar .cta{display:none}
   .tabs{flex:1;gap:0;overflow:visible}
   .tabs a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-space:normal;padding:0 4px;font-size:.6rem;line-height:1.2;letter-spacing:.06em;border-left:1px solid var(--line)}
   .tabs a:first-child{border-left:0}
@@ -84,16 +94,18 @@ body{padding-top:46px}
 .index a:hover .it{color:var(--accent)}
 @media (max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.index .ic{display:none}.index a{grid-template-columns:2.4rem minmax(0,1fr)}}
 </style>
-<div class="bar"><a class="who" href="#top">João Feltrin</a><nav class="tabs" aria-label="Sections"><a href="#steel">Steel structures</a><a href="#bridges">Bridges</a><a href="#tanks">Tanks &amp; shafts</a><a href="#bim">BIM management</a></nav></div>
+<div class="bar"><a class="who" href="#top">João Feltrin</a><nav class="tabs" aria-label="Sections"><a href="#bim">BIM management</a><a href="#steel">Steel structures</a><a href="#bridges">Bridges</a><a href="#tanks">Tanks &amp; shafts</a></nav><a class="cta" href="https://www.linkedin.com/in/joao-feltrin">LinkedIn</a></div>
 <header class="top" id="top">
   <div>
-    <p class="kicker">Portfolio · Structural engineering</p>
+    <p class="kicker">Portfolio · BIM and structural engineering</p>
     <h1>João <em>Feltrin</em></h1>
-    <p class="bio">Civil engineer from Unesp, with a specialisation in steel structures and a master’s in Structural Engineering in progress at EESC-USP. Below is a selection of structures I took part in designing, in steel and in reinforced concrete. Steel structures are shown as rotating 3D analysis models; bridges, tanks and shafts, and BIM management have their own tabs. On the sanitation side, more than 120 pumping-station shafts designed.</p>
+    <p class="bio">Civil engineer from Unesp, with a specialisation in steel structures and a master’s in Structural Engineering in progress at EESC-USP. This portfolio covers BIM coordination and my work as a structural designer, in steel and in reinforced concrete, including more than 120 pumping-station shafts.</p>
+    <p class="links"><a href="https://www.linkedin.com/in/joao-feltrin">LinkedIn</a><span>linkedin.com/in/joao-feltrin</span></p>
+    <div class="role"><h2>My role as structural designer</h2><ul><li>Building the analysis model</li><li>Setting the boundary conditions</li><li>Applying loads and defining the load combinations</li><li>Computing wind actions</li><li>Checking deflections at the serviceability limit state</li><li>Checking the ultimate limit state to ABNT NBR 6118 and ABNT NBR 8800</li><li>Designing some connections in IDEA StatiCa</li><li>Writing the calculation report</li></ul></div>
     <p class="hint">Each model rotates, grows and makes room for the data.</p>
-    <a class="cue" href="#school-structure-1"><span>Scroll down</span><i aria-hidden="true"></i></a>
+    <a class="cue" href="#port-buildings"><span>Scroll down</span><i aria-hidden="true"></i></a>
   </div>
-  <nav aria-label="Sections"><ol class="cards"><li><a href="#steel"><span class="num">01</span><span class="it">Steel structures</span><span class="ic">3D analysis models · 14 projects</span></a></li><li><a href="#bridges"><span class="num">02</span><span class="it">Bridges</span><span class="ic">Footbridge model and bridge drawings · 1 project + drawings</span></a></li><li><a href="#tanks"><span class="num">03</span><span class="it">Tanks &amp; shafts</span><span class="ic">More than 120 shafts designed · 2 projects + drawings</span></a></li><li><a href="#bim"><span class="num">04</span><span class="it">BIM management</span><span class="ic">Coordination and model delivery · 3 projects</span></a></li></ol></nav>
+  <nav aria-label="Sections"><ol class="cards"><li><a href="#bim"><span class="num">01</span><span class="it">BIM management</span><span class="ic">Coordination and model delivery · 3 projects</span></a></li><li><a href="#steel"><span class="num">02</span><span class="it">Steel structures</span><span class="ic">3D analysis models · 14 projects</span></a></li><li><a href="#bridges"><span class="num">03</span><span class="it">Bridges</span><span class="ic">Footbridge model and bridge drawings · 1 project + drawings</span></a></li><li><a href="#tanks"><span class="num">04</span><span class="it">Tanks &amp; shafts</span><span class="ic">More than 120 shafts designed · 2 projects + drawings</span></a></li></ol></nav>
 </header>
 
 <style>
@@ -180,309 +192,7 @@ body{padding-top:46px}
 .rail a.cur{color:var(--accent);border-right-color:var(--accent)}
 </style>
 <main>
-<div class="pane on" id="pane-steel">
-<section class="proj  nofigs " id="school-structure-1" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">01</span> Steel structure · Building</p>
-      <h2>School structure I</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-02.json"><canvas role="img" aria-label="3D analysis model of the School structure I structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Steel structure for a building’s walkways: plate girders and solid-web columns with a trussed system, repeated from the 6th to the 13th floor and checked along two frame axes.</p>
-      <p>The STRAP 2023 model carries self-weight, the concrete slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. Checks cover member resistance, buckling restraints and serviceability deflections.</p>
-      <dl class="facts"><div><dt>Floors</dt><dd>6th to 13th</dd></div><div><dt>Sections</dt><dd>CS, CVS and W (W530×72, W410×46.1)</dd></div><div><dt>Max. deflection, SLS 1</dt><dd>18.73 mm on Axis 2</dd></div><div><dt>Steel rate</dt><dd>about 135 kg/m² of floor area</dd></div><div><dt>Steel mass</dt><dd>about 240 t over 1,800 m² (8 levels)</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
-      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li><li>NBR 8800</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj flip nofigs " id="school-structure-2" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">02</span> Steel structure · Building</p>
-      <h2>School structure II</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-01.json"><canvas role="img" aria-label="3D analysis model of the School structure II structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Building frame of rolled W beams on circular tube columns, with a floor level and a roof grid above it.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 55 × 25 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 180 members</dd></div><div><dt>Main sections</dt><dd>W410×38.8, W410×46.1, W530×92, tube 273×9.3</dd></div><div><dt>Steel rate</dt><dd>about 25 kg/m² of floor area</dd></div><div><dt>Steel mass</dt><dd>about 79 t over 2,900 m² (3 levels)</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj  nofigs " id="multi-storey-building-1" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">03</span> Steel structure · Building</p>
-      <h2>Multi-storey building I</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-11.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building I structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Multi-storey steel building frame: welded VS girders and rolled W beams on a regular column grid, about 40 m tall.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 40 × 25 m</dd></div><div><dt>Height</dt><dd>about 40 m</dd></div><div><dt>Members</dt><dd>about 420 members</dd></div><div><dt>Main sections</dt><dd>VS600×95, VS800×111, W360, W250</dd></div><div><dt>Steel rate</dt><dd>about 270 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 290 t over 1,000 m² (multi-storey)</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj flip nofigs " id="multi-storey-building-2" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">04</span> Steel structure · Building</p>
-      <h2>Multi-storey building II</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-12.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building II structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">A second sector of the same building: a multi-storey frame of rolled W beams, about 45 m tall.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 60 × 35 m</dd></div><div><dt>Height</dt><dd>about 45 m</dd></div><div><dt>Members</dt><dd>about 1,300 members</dd></div><div><dt>Main sections</dt><dd>W250, W360, W410, W610×101</dd></div><div><dt>Steel rate</dt><dd>about 325 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 650 t over 2,000 m² (multi-storey)</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj  nofigs " id="crown" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">05</span> Steel structure · Façade</p>
-      <h2>Roof crown</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-03.json"><canvas role="img" aria-label="3D perspective of the roof crown structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Steel façade frame at the top of the building. A ring of cantilevered beams on solid-web columns, exposed to wind all the way around.</p>
-      <p>Wind governs the design: a dynamic pressure of 1.22 kN/m², with pressure coefficients up to 2.0 on the cantilevered parts and 0.80 elsewhere on the roof. Finishes and roofing add 0.50 kN/m² and live load 0.25 kN/m².</p>
-      <dl class="facts"><div><dt>Purpose</dt><dd>Façade crown frame</dd></div><div><dt>Steel</dt><dd>ASTM A36, E7018 and E6013 electrodes</dd></div><div><dt>Wind pressure</dt><dd>1.22 kN/m²</dd></div><div><dt>Steel rate</dt><dd>about 95 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 160 t over 1,700 m²</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
-      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>Wind</li><li>NBR 8800</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj flip nofigs " id="facade-frame" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">06</span> Steel structure · Façade</p>
-      <h2>Facade frame</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-04.json"><canvas role="img" aria-label="3D analysis model of the Facade frame structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Steel facade frame on H-section columns with W beams and cold-formed secondary members, plus a lower wing in cold-formed trusses.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 20 × 10 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 210 members</dd></div><div><dt>Main sections</dt><dd>Ue 200×75, Ue 150×60, W250, W310, HP200</dd></div><div><dt>Steel rate</dt><dd>about 80 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 16 t over 190 m² (multi-storey)</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj  nofigs " id="pergola" style="--ar:1.5629">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">07</span> Steel structure · Roof</p>
-      <h2>Pergola</h2>
-    </header>
-    <div class="hero"><img src="img/pergola.webp" alt="3D perspective of the pergola structure" width="1280" height="819" decoding="async"></div>
-    <div class="desc">
-      <p class="lead">Steel roof of solid-web beams and columns supporting a waterproofed concrete slab.</p>
-      <p>The beam grid takes the slab weight, 3.00 kN/m² of finishes including waterproofing and 1.00 kN/m² of live load. Utilisation ratios were taken member by member for ULS and for excessive deflection.</p>
-      <dl class="facts"><div><dt>Purpose</dt><dd>Support for a waterproofed slab</dd></div><div><dt>Steel</dt><dd>ASTM A36, cold-formed and rolled I sections</dd></div><div><dt>Dead load</dt><dd>3.00 kN/m²</dd></div><div><dt>Codes</dt><dd>NBR 8800 · 6123 · 6120</dd></div></dl>
-      
-      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj flip nofigs " id="truss-roof" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">08</span> Steel structure · Roof</p>
-      <h2>Truss roof</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-13.json"><canvas role="img" aria-label="3D analysis model of the Truss roof structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Steel roof in cold-formed channel trusses and purlins on rolled H-section columns.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 25 × 20 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 1,100 members</dd></div><div><dt>Main sections</dt><dd>U 50×25, U 100×40, Ue 150×60, W200, HP250</dd></div><div><dt>Steel rate</dt><dd>about 45 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 24 t over 530 m²</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj  nofigs " id="light-steel" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">09</span> Steel structure · Cold-formed</p>
-      <h2>Light-steel building</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-05.json"><canvas role="img" aria-label="3D analysis model of the Light-steel building structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Large light-steel building made almost entirely of cold-formed channels, with stepped roof levels over a footprint of about 120 × 70 m.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 120 × 70 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 3,500 members</dd></div><div><dt>Main sections</dt><dd>U 140×40, Ue 75×40, U 140×60, Ue 200×75</dd></div><div><dt>Steel rate</dt><dd>about 20 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 130 t over 7,400 m²</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj flip nofigs " id="platform" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">10</span> Steel structure · Industrial</p>
-      <h2>Industrial platform</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-07.json"><canvas role="img" aria-label="3D analysis model of the Industrial platform structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Industrial towers linked by an inclined gallery, in rolled W sections braced with double angles, about 30 m tall.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 45 × 35 m</dd></div><div><dt>Height</dt><dd>about 30 m</dd></div><div><dt>Members</dt><dd>about 1,800 members</dd></div><div><dt>Main sections</dt><dd>W150, W200, W360×64, U 200×80, 2L 2&quot;</dd></div><div><dt>Steel rate</dt><dd>about 325 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 220 t over 690 m² (multi-level)</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj  nofigs " id="warehouse-1" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">11</span> Steel structure · Warehouse</p>
-      <h2>Warehouse 1</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-14.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 1 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Warehouse complex of welded I frames with double-angle trusses and Z purlins. It was modelled in two parts, joined here, and runs for about 310 m.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 310 × 90 m</dd></div><div><dt>Height</dt><dd>about 35 m</dd></div><div><dt>Members</dt><dd>about 8,100 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×350, W310×44.5, 2L 3&quot;×1/4&quot;, Z 290</dd></div><div><dt>Steel rate</dt><dd>about 60 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 1,300 t over 22,000 m²</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj flip nofigs " id="warehouse-14" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">12</span> Steel structure · Warehouse</p>
-      <h2>Warehouse 14</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-15.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 14 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Warehouse bay of welded I frames and rolled W beams, with Z purlins and rod bracing.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 40 × 20 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 480 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×400, W410, W460, Z 290, U 200×80</dd></div><div><dt>Steel rate</dt><dd>about 85 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 67 t over 800 m²</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj  nofigs " id="warehouse-15" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">13</span> Steel structure · Warehouse</p>
-      <h2>Warehouse 15</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-16.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 15 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Long, narrow warehouse bay: welded VS frames at regular spacing, Z purlins and girts, and cross-bracing in angles and rods.</p>
-      
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 75 × 20 m</dd></div><div><dt>Height</dt><dd>about 20 m</dd></div><div><dt>Members</dt><dd>about 650 members</dd></div><div><dt>Main sections</dt><dd>VS650×80, W410×38.8, Z 290, 2Ue 250×100</dd></div><div><dt>Steel rate</dt><dd>about 40 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 58 t over 1,400 m²</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
-      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj flip nofigs " id="pipe-bridge" style="--ar:1.2495">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">14</span> Steel structure · Water infrastructure</p>
-      <h2>Pipe bridge</h2>
-    </header>
-    <div class="hero"><img src="img/truss.webp" alt="Perspective of the pipe bridge truss model" width="1182" height="946" decoding="async"></div>
-    <div class="desc">
-      <p class="lead">Steel space truss carrying a 600 mm water main over a stream, with a service walkway and root-pile foundations next to a railway.</p>
-      <p>The full pipe weighs 0.43 tf/m and rests on saddles every 5.40 m. Basic wind speed of 45 m/s and 1.5 kN/m² on the walkway. Each base sits on one 250 mm root pile, 8 m long, reinforced for the horizontal load and for a 15 cm construction eccentricity.</p>
-      <dl class="facts"><div><dt>Water main</dt><dd>Ø 600 mm</dd></div><div><dt>Steel</dt><dd>ASTM A572 Gr. 50 and A36</dd></div><div><dt>Deflection</dt><dd>6.20 mm (L/2322)</dd></div><div><dt>Foundation</dt><dd>1 root pile Ø 250 mm × 8 m per base</dd></div></dl>
-      
-      <ul class="tags"><li>Cypecad</li><li>Steel</li><li>Root piles</li><li>NBR 8800</li></ul>
-    </div>
-    
-  </div>
-</section></div>
-<div class="pane" id="pane-bridges">
-<section class="proj  nofigs " id="footbridge" style="--ar:1.6000">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">01</span> Steel structure · Footbridge</p>
-      <h2>Three-level footbridge</h2>
-    </header>
-    <div class="hero m3d" data-model="models/model-06.json"><canvas role="img" aria-label="3D analysis model of the three-level footbridge structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
-    <div class="desc">
-      <p class="lead">Three-level trussed footbridge linking two building blocks, with concrete slabs on steel beams and about 65 m along its largest dimension.</p>
-      <p>Wind to NBR 6123:2023, Class C and Category III, also applied during the construction stage. Each level takes 3.00 kN/m² of slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. The top level carries planters in strips of 8 to 20 kN/m².</p>
-      <dl class="facts"><div><dt>Largest dimension</dt><dd>about 65 m</dd></div><div><dt>Levels</dt><dd>3, the top one landscaped</dd></div><div><dt>System</dt><dd>Trusses on axes K and M</dd></div><div><dt>Steel rate</dt><dd>about 115 kg/m² of floor area</dd></div><div><dt>Steel mass</dt><dd>about 360 t over 3,100 m² (3 levels)</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
-      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>Construction stage</li><li>NBR 8800</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="gal" id="bridge-drawings">
-  <header class="phead"><p class="eyebrow"><span class="num">02</span> Reinforced concrete · Bridges</p><h2>Bridge drawings</h2></header>
-  <p class="lead"><span>Examples from bridge projects: foundation layout, substructure, deck plan and abutment details. Project and client data have been removed from the drawings.</span></p>
-  <div class="prints"><figure><img src="img/print-9.webp" alt="Foundation layout, substructure and deck plan" loading="lazy"><figcaption>Foundation layout, substructure and deck plan</figcaption></figure><figure><img src="img/print-10.webp" alt="Abutment details" loading="lazy"><figcaption>Abutment details</figcaption></figure></div>
-</section></div>
-<div class="pane" id="pane-tanks"><div class="stat"><b>120+</b><span>pumping-station shafts designed</span></div>
-<section class="gal" id="tank-drawings">
-  <header class="phead"><p class="eyebrow"><span class="num">01</span> Reinforced concrete · Sanitation</p><h2>Tanks and shafts</h2></header>
-  <p class="lead"><span>A range of tanks and shafts: pumping stations with several circular shafts, deep shaft walls, cover slabs, and a ground tank on a pile grid with a domed roof. Project and client data have been removed from the drawings.</span></p>
-  <div class="prints"><figure><img src="img/print-1.webp" alt="Pumping station with three shafts, plan views" loading="lazy"><figcaption>Pumping station with three shafts, plan views</figcaption></figure><figure><img src="img/print-6.webp" alt="Circular tank base slab on a pile grid, plan" loading="lazy"><figcaption>Circular tank base slab on a pile grid, plan</figcaption></figure><figure><img src="img/print-7.webp" alt="Circular tank, pile layout plan" loading="lazy"><figcaption>Circular tank, pile layout plan</figcaption></figure><figure><img src="img/print-8.webp" alt="Ground tank with a domed roof on piles, section" loading="lazy"><figcaption>Ground tank with a domed roof on piles, section</figcaption></figure><figure><img src="img/print-2.webp" alt="Pumping station, sections" loading="lazy"><figcaption>Pumping station, sections</figcaption></figure><figure><img src="img/print-3.webp" alt="Shaft reinforcement" loading="lazy"><figcaption>Shaft reinforcement</figcaption></figure><figure><img src="img/print-4.webp" alt="Deep shaft wall reinforcement" loading="lazy"><figcaption>Deep shaft wall reinforcement</figcaption></figure><figure><img src="img/print-5.webp" alt="Cover slab and beam reinforcement" loading="lazy"><figcaption>Cover slab and beam reinforcement</figcaption></figure></div>
-</section>
-<section class="proj flip nofigs " id="pumping-station-1" style="--ar:0.6393">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">02</span> Reinforced concrete · Sanitation</p>
-      <h2>Pumping station I</h2>
-    </header>
-    <div class="hero"><img src="img/shaft-a.webp" alt="Three-dimensional model of the pumping station" width="684" height="1070" decoding="async"></div>
-    <div class="desc">
-      <p class="lead">Sewage pumping station in a circular reinforced concrete shaft, with an internal antechamber wall, base slab and a grid of roof beams.</p>
-      <p>Finite element shell model with two load hypotheses and six ultimate combinations. For each element: peak forces and moments, required reinforcement per face and direction, and crack width checks.</p>
-      <dl class="facts"><div><dt>Elements</dt><dd>Circular wall, wall 1, slabs and beams</dd></div><div><dt>Peak axial force</dt><dd>−70.11 tf/m in the circular wall</dd></div><div><dt>Peak moment</dt><dd>−30.46 tf·m/m in the base slab</dd></div><div><dt>Code</dt><dd>NBR 6118:2014</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
-      
-      <ul class="tags"><li>Finite elements</li><li>Reinforced concrete</li><li>Cracking</li></ul>
-    </div>
-    
-  </div>
-</section>
-<section class="proj  nofigs " id="pumping-station-2" style="--ar:1.8405">
-  <div class="stage">
-    <header class="phead">
-      <p class="eyebrow"><span class="num">03</span> Reinforced concrete · Sanitation</p>
-      <h2>Pumping station II</h2>
-    </header>
-    <div class="hero"><img src="img/shaft-b.webp" alt="Section of the pump well with soil and water pressures" width="1292" height="702" decoding="async"></div>
-    <div class="desc">
-      <p class="lead">Pumping station with three circular concrete shafts (pump well, grit chamber and inlet), designed with the classical theories for tanks.</p>
-      <p>Walls designed with Timoshenko’s theory and the Hangan-Soare method, under soil pressure, internal and external water pressure and ground surcharge. Roofs and base slabs treated as circular plates, with minimum reinforcement governing in most elements.</p>
-      <dl class="facts"><div><dt>Shafts</dt><dd>Pump well, grit chamber and inlet</dd></div><div><dt>Concrete</dt><dd>fck = 40 MPa, CA-50 steel</dd></div><div><dt>Soil</dt><dd>ka = 0.40</dd></div><div><dt>Surcharge</dt><dd>5 kN/m² on slab and ground</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
-      
-      <ul class="tags"><li>Hangan-Soare</li><li>Timoshenko</li><li>Reinforced concrete</li></ul>
-    </div>
-    
-  </div>
-</section></div>
-<div class="pane" id="pane-bim"><div class="intro"><p>Coordination of the federated models of several buildings at the port, organising the deliveries and ensuring compatibility between disciplines.</p></div>
+<div class="pane on" id="pane-bim"><div class="intro"><p>Coordination of the federated models of several buildings at the port, organising the deliveries and ensuring compatibility between disciplines.</p></div>
 <section class="proj  nofigs wide" id="port-buildings" style="--ar:2.9000">
   <div class="stage">
     <header class="phead">
@@ -539,15 +249,317 @@ body{padding-top:46px}
   <p class="lead"><span>Beyond design, I have coordinated models, deliveries and teams. Project and client data are left out.</span></p>
   <div class="notes"><article class="note"><p class="eyebrow">Infrastructure · Revit</p><h3>Port, basic design</h3><ul><li>Coordination of the federated models of several buildings at the port</li><li>Organisation of the deliveries of Revit and CAD files at basic-design stage</li><li>Compatibility between disciplines</li></ul></article><article class="note"><p class="eyebrow">Building · Sanitary systems</p><h3>Hospital, over 10,000 m²</h3><ul><li>Led the sewage design, coordinating a team of interns</li><li>Modelled the plumbing in Revit and built the federated model with the architecture</li><li>Used the federated model for clash detection between the two disciplines</li></ul></article><article class="note"><p class="eyebrow">University outreach</p><h3>BIM implementation programme</h3><ul><li>Founded and led a programme that brought BIM into small firms, with a team of 22</li><li>BIM maturity assessment using a matrix based on LOD</li></ul></article></div>
 </section></div>
+<div class="pane" id="pane-steel">
+<section class="proj  nofigs " id="school-structure-1" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">01</span> Steel structure · Building</p>
+      <h2>School structure I</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-02.json"><canvas role="img" aria-label="3D analysis model of the School structure I structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Steel structure for a building’s walkways: plate girders and solid-web columns with a trussed system, repeated from the 6th to the 13th floor and checked along two frame axes.</p>
+      <p>The STRAP 2023 model carries self-weight, the concrete slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. Checks cover member resistance, buckling restraints and serviceability deflections.</p>
+      <dl class="facts"><div><dt>Floors</dt><dd>6th to 13th</dd></div><div><dt>Sections</dt><dd>CS, CVS and W (W530×72, W410×46.1)</dd></div><div><dt>Max. deflection, SLS 1</dt><dd>18.73 mm on Axis 2</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs " id="school-structure-2" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">02</span> Steel structure · Building</p>
+      <h2>School structure II</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-01.json"><canvas role="img" aria-label="3D analysis model of the School structure II structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Building frame of rolled W beams on circular tube columns, with a floor level and a roof grid above it.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 55 × 25 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 180 members</dd></div><div><dt>Main sections</dt><dd>W410×38.8, W410×46.1, W530×92, tube 273×9.3</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs " id="multi-storey-building-1" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">03</span> Steel structure · Building</p>
+      <h2>Multi-storey building I</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-11.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building I structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Multi-storey steel building frame: welded VS girders and rolled W beams on a regular column grid, about 40 m tall.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 40 × 25 m</dd></div><div><dt>Height</dt><dd>about 40 m</dd></div><div><dt>Members</dt><dd>about 420 members</dd></div><div><dt>Main sections</dt><dd>VS600×95, VS800×111, W360, W250</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs " id="multi-storey-building-2" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">04</span> Steel structure · Building</p>
+      <h2>Multi-storey building II</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-12.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building II structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">A second sector of the same building: a multi-storey frame of rolled W beams, about 45 m tall.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 60 × 35 m</dd></div><div><dt>Height</dt><dd>about 45 m</dd></div><div><dt>Members</dt><dd>about 1,300 members</dd></div><div><dt>Main sections</dt><dd>W250, W360, W410, W610×101</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs " id="crown" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">05</span> Steel structure · Façade</p>
+      <h2>Roof crown</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-03.json"><canvas role="img" aria-label="3D perspective of the roof crown structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Steel façade frame at the top of the building. A ring of cantilevered beams on solid-web columns, exposed to wind all the way around.</p>
+      <p>Wind governs the design: a dynamic pressure of 1.22 kN/m², with pressure coefficients up to 2.0 on the cantilevered parts and 0.80 elsewhere on the roof. Finishes and roofing add 0.50 kN/m² and live load 0.25 kN/m².</p>
+      <dl class="facts"><div><dt>Purpose</dt><dd>Façade crown frame</dd></div><div><dt>Steel</dt><dd>ASTM A36, E7018 and E6013 electrodes</dd></div><div><dt>Wind pressure</dt><dd>1.22 kN/m²</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>Wind</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs " id="facade-frame" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">06</span> Steel structure · Façade</p>
+      <h2>Facade frame</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-04.json"><canvas role="img" aria-label="3D analysis model of the Facade frame structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Steel facade frame on H-section columns with W beams and cold-formed secondary members, plus a lower wing in cold-formed trusses.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 20 × 10 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 210 members</dd></div><div><dt>Main sections</dt><dd>Ue 200×75, Ue 150×60, W250, W310, HP200</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs " id="pergola" style="--ar:1.5629">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">07</span> Steel structure · Roof</p>
+      <h2>Pergola</h2>
+    </header>
+    <div class="hero"><img src="img/pergola.webp" alt="3D perspective of the pergola structure" width="1280" height="819" decoding="async"></div>
+    <div class="desc">
+      <p class="lead">Steel roof of solid-web beams and columns supporting a waterproofed concrete slab.</p>
+      <p>The beam grid takes the slab weight, 3.00 kN/m² of finishes including waterproofing and 1.00 kN/m² of live load. Utilisation ratios were taken member by member for ULS and for excessive deflection.</p>
+      <dl class="facts"><div><dt>Purpose</dt><dd>Support for a waterproofed slab</dd></div><div><dt>Steel</dt><dd>ASTM A36, cold-formed and rolled I sections</dd></div><div><dt>Dead load</dt><dd>3.00 kN/m²</dd></div><div><dt>Codes</dt><dd>NBR 8800 · 6123 · 6120</dd></div></dl>
+      
+      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs " id="truss-roof" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">08</span> Steel structure · Roof</p>
+      <h2>Truss roof</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-13.json"><canvas role="img" aria-label="3D analysis model of the Truss roof structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Steel roof in cold-formed channel trusses and purlins on rolled H-section columns.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 25 × 20 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 1,100 members</dd></div><div><dt>Main sections</dt><dd>U 50×25, U 100×40, Ue 150×60, W200, HP250</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs " id="light-steel" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">09</span> Steel structure · Cold-formed</p>
+      <h2>Light-steel building</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-05.json"><canvas role="img" aria-label="3D analysis model of the Light-steel building structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Large light-steel building made almost entirely of cold-formed channels, with stepped roof levels over a footprint of about 120 × 70 m.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 120 × 70 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 3,500 members</dd></div><div><dt>Main sections</dt><dd>U 140×40, Ue 75×40, U 140×60, Ue 200×75</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs " id="platform" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">10</span> Steel structure · Industrial</p>
+      <h2>Industrial platform</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-07.json"><canvas role="img" aria-label="3D analysis model of the Industrial platform structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Industrial towers linked by an inclined gallery, in rolled W sections braced with double angles, about 30 m tall.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 45 × 35 m</dd></div><div><dt>Height</dt><dd>about 30 m</dd></div><div><dt>Members</dt><dd>about 1,800 members</dd></div><div><dt>Main sections</dt><dd>W150, W200, W360×64, U 200×80, 2L 2&quot;</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs " id="warehouse-1" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">11</span> Steel structure · Warehouse</p>
+      <h2>Warehouse 1</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-14.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 1 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Warehouse complex of welded I frames with double-angle trusses and Z purlins. It was modelled in two parts, joined here, and runs for about 310 m.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 310 × 90 m</dd></div><div><dt>Height</dt><dd>about 35 m</dd></div><div><dt>Members</dt><dd>about 8,100 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×350, W310×44.5, 2L 3&quot;×1/4&quot;, Z 290</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs " id="warehouse-14" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">12</span> Steel structure · Warehouse</p>
+      <h2>Warehouse 14</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-15.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 14 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Warehouse bay of welded I frames and rolled W beams, with Z purlins and rod bracing.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 40 × 20 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 480 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×400, W410, W460, Z 290, U 200×80</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs " id="warehouse-15" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">13</span> Steel structure · Warehouse</p>
+      <h2>Warehouse 15</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-16.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 15 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Long, narrow warehouse bay: welded VS frames at regular spacing, Z purlins and girts, and cross-bracing in angles and rods.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 75 × 20 m</dd></div><div><dt>Height</dt><dd>about 20 m</dd></div><div><dt>Members</dt><dd>about 650 members</dd></div><div><dt>Main sections</dt><dd>VS650×80, W410×38.8, Z 290, 2Ue 250×100</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs " id="pipe-bridge" style="--ar:1.2495">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">14</span> Steel structure · Water infrastructure</p>
+      <h2>Pipe bridge</h2>
+    </header>
+    <div class="hero"><img src="img/truss.webp" alt="Perspective of the pipe bridge truss model" width="1182" height="946" decoding="async"></div>
+    <div class="desc">
+      <p class="lead">Steel space truss carrying a 600 mm water main over a stream, with a service walkway and root-pile foundations next to a railway.</p>
+      <p>The full pipe weighs 0.43 tf/m and rests on saddles every 5.40 m. Basic wind speed of 45 m/s and 1.5 kN/m² on the walkway. Each base sits on one 250 mm root pile, 8 m long, reinforced for the horizontal load and for a 15 cm construction eccentricity.</p>
+      <dl class="facts"><div><dt>Water main</dt><dd>Ø 600 mm</dd></div><div><dt>Steel</dt><dd>ASTM A572 Gr. 50 and A36</dd></div><div><dt>Deflection</dt><dd>6.20 mm (L/2322)</dd></div><div><dt>Foundation</dt><dd>1 root pile Ø 250 mm × 8 m per base</dd></div></dl>
+      
+      <ul class="tags"><li>Cypecad</li><li>Steel</li><li>Root piles</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section></div>
+<div class="pane" id="pane-bridges">
+<section class="proj  nofigs " id="footbridge" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">01</span> Steel structure · Footbridge</p>
+      <h2>Three-level footbridge</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-06.json"><canvas role="img" aria-label="3D analysis model of the three-level footbridge structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Three-level trussed footbridge linking two building blocks, with concrete slabs on steel beams and about 65 m along its largest dimension.</p>
+      <p>Wind to NBR 6123:2023, Class C and Category III, also applied during the construction stage. Each level takes 3.00 kN/m² of slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. The top level carries planters in strips of 8 to 20 kN/m².</p>
+      <dl class="facts"><div><dt>Largest dimension</dt><dd>about 65 m</dd></div><div><dt>Levels</dt><dd>3, the top one landscaped</dd></div><div><dt>System</dt><dd>Trusses on axes K and M</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>Construction stage</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="gal" id="bridge-drawings">
+  <header class="phead"><p class="eyebrow"><span class="num">02</span> Reinforced concrete · Bridges</p><h2>Bridge drawings</h2></header>
+  <p class="lead"><span>Examples from bridge projects: foundation layout, substructure, deck plan and abutment details. Project and client data have been removed from the drawings.</span></p>
+  <div class="prints"><figure><img src="img/print-9.webp" alt="Foundation layout, substructure and deck plan" loading="lazy"><figcaption>Foundation layout, substructure and deck plan</figcaption></figure><figure><img src="img/print-10.webp" alt="Abutment details" loading="lazy"><figcaption>Abutment details</figcaption></figure></div>
+</section></div>
+<div class="pane" id="pane-tanks"><div class="stat"><b>120+</b><span>pumping-station shafts designed</span></div>
+<section class="gal" id="tank-drawings">
+  <header class="phead"><p class="eyebrow"><span class="num">01</span> Reinforced concrete · Sanitation</p><h2>Tanks and shafts</h2></header>
+  <p class="lead"><span>A range of tanks and shafts: pumping stations with several circular shafts, deep shaft walls, cover slabs, and a ground tank on a pile grid with a domed roof. Project and client data have been removed from the drawings.</span></p>
+  <div class="prints"><figure><img src="img/print-1.webp" alt="Pumping station with three shafts, plan views" loading="lazy"><figcaption>Pumping station with three shafts, plan views</figcaption></figure><figure><img src="img/print-6.webp" alt="Circular tank base slab on a pile grid, plan" loading="lazy"><figcaption>Circular tank base slab on a pile grid, plan</figcaption></figure><figure><img src="img/print-7.webp" alt="Circular tank, pile layout plan" loading="lazy"><figcaption>Circular tank, pile layout plan</figcaption></figure><figure><img src="img/print-8.webp" alt="Ground tank with a domed roof on piles, section" loading="lazy"><figcaption>Ground tank with a domed roof on piles, section</figcaption></figure><figure><img src="img/print-2.webp" alt="Pumping station, sections" loading="lazy"><figcaption>Pumping station, sections</figcaption></figure><figure><img src="img/print-3.webp" alt="Shaft reinforcement" loading="lazy"><figcaption>Shaft reinforcement</figcaption></figure><figure><img src="img/print-4.webp" alt="Deep shaft wall reinforcement" loading="lazy"><figcaption>Deep shaft wall reinforcement</figcaption></figure><figure><img src="img/print-5.webp" alt="Cover slab and beam reinforcement" loading="lazy"><figcaption>Cover slab and beam reinforcement</figcaption></figure></div>
+</section>
+<section class="proj flip nofigs " id="pumping-station-1" style="--ar:0.6393">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">02</span> Reinforced concrete · Sanitation</p>
+      <h2>Pumping station I</h2>
+    </header>
+    <div class="hero"><img src="img/shaft-a.webp" alt="Three-dimensional model of the pumping station" width="684" height="1070" decoding="async"></div>
+    <div class="desc">
+      <p class="lead">Sewage pumping station in a circular reinforced concrete shaft, with an internal antechamber wall, base slab and a grid of roof beams.</p>
+      <p>Finite element shell model with two load hypotheses and six ultimate combinations. For each element: peak forces and moments, required reinforcement per face and direction, and crack width checks.</p>
+      <dl class="facts"><div><dt>Elements</dt><dd>Circular wall, wall 1, slabs and beams</dd></div><div><dt>Peak axial force</dt><dd>−70.11 tf/m in the circular wall</dd></div><div><dt>Peak moment</dt><dd>−30.46 tf·m/m in the base slab</dd></div><div><dt>Code</dt><dd>NBR 6118:2014</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
+      
+      <ul class="tags"><li>Finite elements</li><li>Reinforced concrete</li><li>Cracking</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs " id="pumping-station-2" style="--ar:1.8405">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">03</span> Reinforced concrete · Sanitation</p>
+      <h2>Pumping station II</h2>
+    </header>
+    <div class="hero"><img src="img/shaft-b.webp" alt="Section of the pump well with soil and water pressures" width="1292" height="702" decoding="async"></div>
+    <div class="desc">
+      <p class="lead">Pumping station with three circular concrete shafts (pump well, grit chamber and inlet), designed with the classical theories for tanks.</p>
+      <p>Walls designed with Timoshenko’s theory and the Hangan-Soare method, under soil pressure, internal and external water pressure and ground surcharge. Roofs and base slabs treated as circular plates, with minimum reinforcement governing in most elements.</p>
+      <dl class="facts"><div><dt>Shafts</dt><dd>Pump well, grit chamber and inlet</dd></div><div><dt>Concrete</dt><dd>fck = 40 MPa, CA-50 steel</dd></div><div><dt>Soil</dt><dd>ka = 0.40</dd></div><div><dt>Surcharge</dt><dd>5 kN/m² on slab and ground</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
+      
+      <ul class="tags"><li>Hangan-Soare</li><li>Timoshenko</li><li>Reinforced concrete</li></ul>
+    </div>
+    
+  </div>
+</section></div>
 
 </main>
 <button class="totop" id="totop" type="button"><i aria-hidden="true"></i><span>Back to top</span></button>
-<nav class="rail" aria-label="Project navigation"><a href="#school-structure-1" title="School structure I"><span>01</span></a><a href="#school-structure-2" title="School structure II"><span>02</span></a><a href="#multi-storey-building-1" title="Multi-storey building I"><span>03</span></a><a href="#multi-storey-building-2" title="Multi-storey building II"><span>04</span></a><a href="#crown" title="Roof crown"><span>05</span></a><a href="#facade-frame" title="Facade frame"><span>06</span></a><a href="#pergola" title="Pergola"><span>07</span></a><a href="#truss-roof" title="Truss roof"><span>08</span></a><a href="#light-steel" title="Light-steel building"><span>09</span></a><a href="#platform" title="Industrial platform"><span>10</span></a><a href="#warehouse-1" title="Warehouse 1"><span>11</span></a><a href="#warehouse-14" title="Warehouse 14"><span>12</span></a><a href="#warehouse-15" title="Warehouse 15"><span>13</span></a><a href="#pipe-bridge" title="Pipe bridge"><span>14</span></a><a href="#footbridge" title="Three-level footbridge"><span>01</span></a><a href="#pumping-station-1" title="Pumping station I"><span>01</span></a><a href="#pumping-station-2" title="Pumping station II"><span>02</span></a><a href="#port-buildings" title="Port buildings"><span>01</span></a><a href="#port-module" title="Building module"><span>02</span></a><a href="#revit-model-3" title="Building model"><span>03</span></a></nav>
+<nav class="rail" aria-label="Project navigation"><a href="#port-buildings" title="Port buildings"><span>01</span></a><a href="#port-module" title="Building module"><span>02</span></a><a href="#revit-model-3" title="Building model"><span>03</span></a><a href="#school-structure-1" title="School structure I"><span>01</span></a><a href="#school-structure-2" title="School structure II"><span>02</span></a><a href="#multi-storey-building-1" title="Multi-storey building I"><span>03</span></a><a href="#multi-storey-building-2" title="Multi-storey building II"><span>04</span></a><a href="#crown" title="Roof crown"><span>05</span></a><a href="#facade-frame" title="Facade frame"><span>06</span></a><a href="#pergola" title="Pergola"><span>07</span></a><a href="#truss-roof" title="Truss roof"><span>08</span></a><a href="#light-steel" title="Light-steel building"><span>09</span></a><a href="#platform" title="Industrial platform"><span>10</span></a><a href="#warehouse-1" title="Warehouse 1"><span>11</span></a><a href="#warehouse-14" title="Warehouse 14"><span>12</span></a><a href="#warehouse-15" title="Warehouse 15"><span>13</span></a><a href="#pipe-bridge" title="Pipe bridge"><span>14</span></a><a href="#footbridge" title="Three-level footbridge"><span>01</span></a><a href="#pumping-station-1" title="Pumping station I"><span>01</span></a><a href="#pumping-station-2" title="Pumping station II"><span>02</span></a></nav>
 
 <style>
 footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;font:400 .78rem/1.5 var(--mono);color:var(--mute);background:var(--paper)}
 </style>
-<footer>3D models derived from the analysis models. For confidentiality, model geometry has been slightly altered, figures are rounded, and project and client names are omitted. Steel rates are estimates from those models: member weight only, without connections, over the area measured from the model. Data taken from each project’s calculation report or model.</footer>
+<footer><p style="margin:0 0 10px"><a href="https://www.linkedin.com/in/joao-feltrin">LinkedIn: linkedin.com/in/joao-feltrin</a></p>3D models derived from the analysis models. For confidentiality, model geometry has been slightly altered, figures are rounded, and project and client names are omitted.</footer>
 
 
 <script>
@@ -643,7 +655,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
   });
   var rail=[].slice.call(document.querySelectorAll('.rail a'));
   var rm=matchMedia('(prefers-reduced-motion: reduce)');
-  var pinned=false, sy=scrollY, raf=0, t0=0, curIdx=-2, act='steel', B=46;
+  var pinned=false, sy=scrollY, raf=0, t0=0, curIdx=-2, act=document.querySelector('.pane').id.slice(5), B=46;
   function cl(x){return x<0?0:x>1?1:x}
   function ez(x){x=cl(x);return x*x*(3-2*x)}
   function clear(o){
