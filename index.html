@@ -142,7 +142,7 @@ body{padding-top:46px}
 .pin .stage{position:sticky;top:46px;height:calc(100vh - 46px);max-width:none;display:block;overflow:hidden}
 .pin .phead{position:absolute;left:4vw;top:3.2vh;z-index:3;max-width:70vw}
 .pin .phead h2{font-size:clamp(2.6rem,min(6.2vw,11vh),6.4rem)}
-.pin .hero{--dir:-1;position:absolute;left:50%;top:57%;z-index:2;width:min(78vw,calc(72vh * var(--ar)));
+.pin .hero{--dir:-1;position:absolute;left:50%;top:58%;z-index:2;width:min(86vw,calc(76vh * var(--ar)));
   transform:translate(-50%,-50%) scale(.38);backface-visibility:hidden}
 .pin .flip .hero{--dir:1}
 .pin .desc{position:absolute;top:17vh;bottom:4vh;right:4vw;width:min(41vw,560px);display:flex;flex-direction:column;justify-content:center;
@@ -596,9 +596,10 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
     gl.viewport(0,0,w,h); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     var c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
     gl.uniformMatrix3fv(uR,false,[c,s*sp,-s*cp, 0,cp,sp, s,-c*sp,c*cp]);
-    /* enquadramento constante ao longo do giro: raio horizontal da caixa e altura projetada */
-    var rh=Math.hypot(o.half[0],o.half[2]), ey=o.half[1]*cp+rh*Math.abs(sp), asp=w/h;
-    var k=.93*Math.min(asp/rh,1/ey);
+        /* enquadramento pelo contorno projetado no ângulo atual: o modelo ocupa o quadro inteiro em qualquer giro */
+    var hx=o.half[0],hy=o.half[1],hz=o.half[2], asp=w/h;
+    var ex=Math.abs(c)*hx+Math.abs(s)*hz, ey=Math.abs(s*sp)*hx+Math.abs(cp)*hy+Math.abs(c*sp)*hz;
+    var k=.96*Math.min(asp/ex,1/ey);
     gl.uniform3f(uS,k/asp,k,-.45);
     /* primeiro os grupos opacos; depois os translúcidos, sem escrever profundidade, para o interior aparecer */
     for(var pass=0;pass<2;pass++){
@@ -668,6 +669,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
         var key=g.toFixed(3)+sp.toFixed(3)+m.toFixed(3);
         if(key===o.last) continue; o.last=key;
         var sc=(.38+.62*g)*(1-.4*sp)*(1-.4*m), dir=o.flip?1:-1;
+        if(o.url) sc=(.45+.55*g)*(1-.36*sp);   /* modelos 3D ficam maiores ao lado do texto */
         o.hero.style.transform='translate(-50%,-50%) translate3d('+(dir*.24*vw*sp).toFixed(1)+'px,'+(-.25*vh*m).toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
         o.desc.style.opacity=sp.toFixed(3);
         o.desc.style.transform='translate3d('+(-dir*(1-sp)*.07*vw).toFixed(1)+'px,0,0)';
