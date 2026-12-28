@@ -149,7 +149,7 @@ body{padding-top:46px}
 .pin .flip .hero{--dir:1}
 .pin .desc{position:absolute;top:17vh;bottom:4vh;right:4vw;width:min(41vw,560px);display:flex;flex-direction:column;justify-content:center;
   opacity:0;z-index:3;will-change:transform,opacity}
-.pin .flip .desc{right:auto;left:4vw}
+.pin .flip .desc{right:auto;left:4vw;top:27vh}
 .pin .desc{font-size:clamp(.86rem,min(1.15vw,2.05vh),1.06rem)}
 .pin .lead{font-size:1.2em}
 .pin .figs{position:absolute;left:3vw;width:46vw;top:50vh;bottom:3.5vh;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2vh 1vw;z-index:2;
@@ -167,7 +167,7 @@ body{padding-top:46px}
 .legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:14px 0 0;font:400 .72rem/1.2 var(--mono);color:var(--mute)}
 .legend li{display:flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;display:block;background:var(--c)}
-.pin .proj.nofigs{height:270vh}
+.pin .proj.nofigs{height:185vh}
 .pin .wide .hero{width:min(95vw,calc(76vh * var(--ar)))}
 .pin .wide .desc,.pin .flip.wide .desc{top:auto;bottom:4vh;left:4vw;right:4vw;width:auto;display:block}
 .pin .wide .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:0}
@@ -673,7 +673,8 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
       view3d(o, rm.matches ? .25 : cl((sy-top+vh)/(h+vh)));
       if(pinned){
         var p=cl((sy-top+B)/(h-vh+B)), e=cl((vh-(top-sy))/vh);
-        var nf=!o.fig.length, g=ez(.45*e+.55*cl(p/(nf?.26:.2))), sp=ez((p-(nf?.36:.27))/(nf?.34:.25)), m=nf?0:ez((p-.66)/.22);
+        /* curso curto: o modelo já chega quase inteiro e os dados entram logo no começo do trecho fixo */
+        var nf=!o.fig.length, g=ez(nf?.7*e+.3*cl(p/.08):.45*e+.55*cl(p/.2)), sp=ez(nf?(p-.06)/.38:(p-.27)/.25), m=nf?0:ez((p-.66)/.22);
         var key=g.toFixed(3)+sp.toFixed(3)+m.toFixed(3);
         if(key===o.last) continue; o.last=key;
         var sc=(.38+.62*g)*(1-.4*sp)*(1-.4*m), dir=o.flip?1:-1;
