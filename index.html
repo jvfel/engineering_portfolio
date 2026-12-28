@@ -101,7 +101,7 @@ body{padding-top:46px}
     <h1>João <em>Feltrin</em></h1>
     <p class="bio">Civil engineer from Unesp, with a specialisation in steel structures and a master’s in Structural Engineering in progress at EESC-USP. This portfolio covers BIM coordination and my work as a structural designer, in steel and in reinforced concrete, including more than 120 pumping-station shafts.</p>
     <p class="links"><a href="https://www.linkedin.com/in/joao-feltrin">LinkedIn</a><span>linkedin.com/in/joao-feltrin</span></p>
-    <div class="role"><h2>My role as structural designer</h2><ul><li>Building the analysis model</li><li>Setting the boundary conditions</li><li>Applying loads and defining the load combinations</li><li>Computing wind actions</li><li>Checking deflections at the serviceability limit state</li><li>Checking the ultimate limit state to ABNT NBR 6118 and ABNT NBR 8800</li><li>Designing some connections in IDEA StatiCa</li><li>Writing the calculation report</li></ul></div>
+    <div class="role"><h2>Role as structural designer</h2><ul><li>Building the analysis model</li><li>Setting the boundary conditions</li><li>Applying loads and defining the load combinations</li><li>Computing wind actions</li><li>Checking deflections at the serviceability limit state</li><li>Checking the ultimate limit state to ABNT NBR 6118 and ABNT NBR 8800</li><li>Designing some connections in IDEA StatiCa</li><li>Writing the calculation report</li></ul></div>
     <p class="hint">Each model rotates, grows and makes room for the data.</p>
     <a class="cue" href="#port-buildings"><span>Scroll down</span><i aria-hidden="true"></i></a>
   </div>
@@ -135,6 +135,10 @@ body{padding-top:46px}
 .note .flow{list-style:none;margin:0 0 12px;padding:0;counter-reset:f;border-top:0}
 .note .flow li{counter-increment:f;border:0;border-left:2px solid var(--accent);padding:5px 0 5px 12px;font:500 .9rem/1.3 var(--body)}
 .note .flow li::before{content:counter(f,decimal-leading-zero) " ";font:500 .72rem/1 var(--mono);color:var(--accent);margin-right:6px}
+.roleblock h2{font-size:clamp(1.6rem,3.4vw,2.8rem);max-width:24ch;margin:0 0 22px}
+.roleblock ul{list-style:none;margin:0;padding:0;max-width:980px;border-top:2px solid var(--ink);columns:2;column-gap:40px}
+.roleblock li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);font-size:1.02rem;line-height:1.35;font-weight:500}
+@media (max-width:640px){.roleblock ul{columns:1}}
 .stat{padding:clamp(36px,6vw,72px) clamp(16px,5vw,72px);border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
 .stat b{font:700 clamp(4rem,13vw,10rem)/.85 var(--display);color:var(--accent)}
 .stat span{font:600 clamp(1.4rem,3vw,2.4rem)/1.05 var(--display);text-transform:uppercase;max-width:16ch}
@@ -285,7 +289,7 @@ body{padding-top:46px}
   <p class="lead"><span>Beyond design, I have coordinated models, deliveries and teams. Project and client data are left out.</span></p>
   <div class="notes"><article class="note"><p class="eyebrow">Infrastructure · Revit</p><h3>Port, basic design</h3><ul><li>Coordination of the federated models of several buildings at the port</li><li>Organisation of the deliveries of Revit and CAD files at basic-design stage</li><li>Compatibility between disciplines</li></ul></article><article class="note"><p class="eyebrow">Building · Sanitary systems</p><h3>Hospital, over 10,000 m²</h3><ul><li>Led the sewage design, coordinating a team of interns</li><li>Modelled the plumbing in Revit and built the federated model with the architecture</li><li>Used the federated model for clash detection between the two disciplines</li></ul></article><article class="note"><p class="eyebrow">University outreach</p><h3>BIM implementation programme</h3><ul><li>Founded and led a programme that brought BIM into small firms, with a team of 22</li><li>BIM maturity assessment using a matrix based on LOD</li></ul></article></div>
 </section></div>
-<div class="pane" id="pane-steel">
+<div class="pane" id="pane-steel"><div class="intro roleblock"><h2>Role as structural designer in these projects</h2><ul><li>Building the analysis model</li><li>Setting the boundary conditions</li><li>Applying loads and defining the load combinations</li><li>Computing wind actions</li><li>Checking deflections at the serviceability limit state</li><li>Checking the ultimate limit state to ABNT NBR 6118 and ABNT NBR 8800</li><li>Designing some connections in IDEA StatiCa</li><li>Writing the calculation report</li></ul></div>
 <section class="proj  nofigs " id="school-structure-1" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
@@ -296,7 +300,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Steel structure for a building’s walkways: plate girders and solid-web columns with a trussed system, repeated from the 6th to the 13th floor and checked along two frame axes.</p>
       <p>The STRAP 2023 model carries self-weight, the concrete slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. Checks cover member resistance, buckling restraints and serviceability deflections.</p>
-      <dl class="facts"><div><dt>Floors</dt><dd>6th to 13th</dd></div><div><dt>Sections</dt><dd>CS, CVS and W (W530×72, W410×46.1)</dd></div><div><dt>Max. deflection, SLS 1</dt><dd>18.73 mm on Axis 2</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Floors</dt><dd>6th to 13th</dd></div><div><dt>Sections</dt><dd>CS, CVS and W (W530×72, W410×46.1)</dd></div><div><dt>Max. deflection, SLS 1</dt><dd>18.73 mm on Axis 2</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
       <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li><li>NBR 8800</li></ul>
     </div>
@@ -313,7 +317,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Building frame of rolled W beams on circular tube columns, with a floor level and a roof grid above it.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 55 × 25 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 180 members</dd></div><div><dt>Main sections</dt><dd>W410×38.8, W410×46.1, W530×92, tube 273×9.3</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 55 × 25 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 180 members</dd></div><div><dt>Main sections</dt><dd>W410×38.8, W410×46.1, W530×92, tube 273×9.3</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -330,7 +334,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Multi-storey steel building frame: welded VS girders and rolled W beams on a regular column grid, about 40 m tall.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 40 × 25 m</dd></div><div><dt>Height</dt><dd>about 40 m</dd></div><div><dt>Members</dt><dd>about 420 members</dd></div><div><dt>Main sections</dt><dd>VS600×95, VS800×111, W360, W250</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 40 × 25 m</dd></div><div><dt>Height</dt><dd>about 40 m</dd></div><div><dt>Members</dt><dd>about 420 members</dd></div><div><dt>Main sections</dt><dd>VS600×95, VS800×111, W360, W250</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -347,7 +351,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">A second sector of the same building: a multi-storey frame of rolled W beams, about 45 m tall.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 60 × 35 m</dd></div><div><dt>Height</dt><dd>about 45 m</dd></div><div><dt>Members</dt><dd>about 1,300 members</dd></div><div><dt>Main sections</dt><dd>W250, W360, W410, W610×101</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 60 × 35 m</dd></div><div><dt>Height</dt><dd>about 45 m</dd></div><div><dt>Members</dt><dd>about 1,300 members</dd></div><div><dt>Main sections</dt><dd>W250, W360, W410, W610×101</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -364,7 +368,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Steel façade frame at the top of the building. A ring of cantilevered beams on solid-web columns, exposed to wind all the way around.</p>
       <p>Wind governs the design: a dynamic pressure of 1.22 kN/m², with pressure coefficients up to 2.0 on the cantilevered parts and 0.80 elsewhere on the roof. Finishes and roofing add 0.50 kN/m² and live load 0.25 kN/m².</p>
-      <dl class="facts"><div><dt>Purpose</dt><dd>Façade crown frame</dd></div><div><dt>Steel</dt><dd>ASTM A36, E7018 and E6013 electrodes</dd></div><div><dt>Wind pressure</dt><dd>1.22 kN/m²</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Purpose</dt><dd>Façade crown frame</dd></div><div><dt>Steel</dt><dd>ASTM A36, E7018 and E6013 electrodes</dd></div><div><dt>Wind pressure</dt><dd>1.22 kN/m²</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
       <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>Wind</li><li>NBR 8800</li></ul>
     </div>
@@ -381,7 +385,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Steel facade frame on H-section columns with W beams and cold-formed secondary members, plus a lower wing in cold-formed trusses.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 20 × 10 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 210 members</dd></div><div><dt>Main sections</dt><dd>Ue 200×75, Ue 150×60, W250, W310, HP200</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 20 × 10 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 210 members</dd></div><div><dt>Main sections</dt><dd>Ue 200×75, Ue 150×60, W250, W310, HP200</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -398,7 +402,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Steel roof of solid-web beams and columns supporting a waterproofed concrete slab.</p>
       <p>The beam grid takes the slab weight, 3.00 kN/m² of finishes including waterproofing and 1.00 kN/m² of live load. Utilisation ratios were taken member by member for ULS and for excessive deflection.</p>
-      <dl class="facts"><div><dt>Purpose</dt><dd>Support for a waterproofed slab</dd></div><div><dt>Steel</dt><dd>ASTM A36, cold-formed and rolled I sections</dd></div><div><dt>Dead load</dt><dd>3.00 kN/m²</dd></div><div><dt>Codes</dt><dd>NBR 8800 · 6123 · 6120</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Purpose</dt><dd>Support for a waterproofed slab</dd></div><div><dt>Steel</dt><dd>ASTM A36, cold-formed and rolled I sections</dd></div><div><dt>Dead load</dt><dd>3.00 kN/m²</dd></div><div><dt>Codes</dt><dd>NBR 8800 · 6123 · 6120</dd></div></dl>
       
       <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li></ul>
     </div>
@@ -415,7 +419,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Steel roof in cold-formed channel trusses and purlins on rolled H-section columns.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 25 × 20 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 1,100 members</dd></div><div><dt>Main sections</dt><dd>U 50×25, U 100×40, Ue 150×60, W200, HP250</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 25 × 20 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 1,100 members</dd></div><div><dt>Main sections</dt><dd>U 50×25, U 100×40, Ue 150×60, W200, HP250</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -432,7 +436,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Large light-steel building made almost entirely of cold-formed channels, with stepped roof levels over a footprint of about 120 × 70 m.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 120 × 70 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 3,500 members</dd></div><div><dt>Main sections</dt><dd>U 140×40, Ue 75×40, U 140×60, Ue 200×75</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 120 × 70 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 3,500 members</dd></div><div><dt>Main sections</dt><dd>U 140×40, Ue 75×40, U 140×60, Ue 200×75</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -449,7 +453,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Industrial towers linked by an inclined gallery, in rolled W sections braced with double angles, about 30 m tall.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 45 × 35 m</dd></div><div><dt>Height</dt><dd>about 30 m</dd></div><div><dt>Members</dt><dd>about 1,800 members</dd></div><div><dt>Main sections</dt><dd>W150, W200, W360×64, U 200×80, 2L 2&quot;</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 45 × 35 m</dd></div><div><dt>Height</dt><dd>about 30 m</dd></div><div><dt>Members</dt><dd>about 1,800 members</dd></div><div><dt>Main sections</dt><dd>W150, W200, W360×64, U 200×80, 2L 2&quot;</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -466,7 +470,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Warehouse complex of welded I frames with double-angle trusses and Z purlins. It was modelled in two parts, joined here, and runs for about 310 m.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 310 × 90 m</dd></div><div><dt>Height</dt><dd>about 35 m</dd></div><div><dt>Members</dt><dd>about 8,100 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×350, W310×44.5, 2L 3&quot;×1/4&quot;, Z 290</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 310 × 90 m</dd></div><div><dt>Height</dt><dd>about 35 m</dd></div><div><dt>Members</dt><dd>about 8,100 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×350, W310×44.5, 2L 3&quot;×1/4&quot;, Z 290</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -483,7 +487,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Warehouse bay of welded I frames and rolled W beams, with Z purlins and rod bracing.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 40 × 20 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 480 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×400, W410, W460, Z 290, U 200×80</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 40 × 20 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 480 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×400, W410, W460, Z 290, U 200×80</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -500,7 +504,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Long, narrow warehouse bay: welded VS frames at regular spacing, Z purlins and girts, and cross-bracing in angles and rods.</p>
       
-      <dl class="facts"><div><dt>Footprint</dt><dd>about 75 × 20 m</dd></div><div><dt>Height</dt><dd>about 20 m</dd></div><div><dt>Members</dt><dd>about 650 members</dd></div><div><dt>Main sections</dt><dd>VS650×80, W410×38.8, Z 290, 2Ue 250×100</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 75 × 20 m</dd></div><div><dt>Height</dt><dd>about 20 m</dd></div><div><dt>Members</dt><dd>about 650 members</dd></div><div><dt>Main sections</dt><dd>VS650×80, W410×38.8, Z 290, 2Ue 250×100</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
       <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
     </div>
@@ -517,7 +521,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Steel space truss carrying a 600 mm water main over a stream, with a service walkway and root-pile foundations next to a railway.</p>
       <p>The full pipe weighs 0.43 tf/m and rests on saddles every 5.40 m. Basic wind speed of 45 m/s and 1.5 kN/m² on the walkway. Each base sits on one 250 mm root pile, 8 m long, reinforced for the horizontal load and for a 15 cm construction eccentricity.</p>
-      <dl class="facts"><div><dt>Water main</dt><dd>Ø 600 mm</dd></div><div><dt>Steel</dt><dd>ASTM A572 Gr. 50 and A36</dd></div><div><dt>Deflection</dt><dd>6.20 mm (L/2322)</dd></div><div><dt>Foundation</dt><dd>1 root pile Ø 250 mm × 8 m per base</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Water main</dt><dd>Ø 600 mm</dd></div><div><dt>Steel</dt><dd>ASTM A572 Gr. 50 and A36</dd></div><div><dt>Deflection</dt><dd>6.20 mm (L/2322)</dd></div><div><dt>Foundation</dt><dd>1 root pile Ø 250 mm × 8 m per base</dd></div></dl>
       
       <ul class="tags"><li>Cypecad</li><li>Steel</li><li>Root piles</li><li>NBR 8800</li></ul>
     </div>
@@ -535,7 +539,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Three-level trussed footbridge linking two building blocks, with concrete slabs on steel beams and about 65 m along its largest dimension.</p>
       <p>Wind to NBR 6123:2023, Class C and Category III, also applied during the construction stage. Each level takes 3.00 kN/m² of slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. The top level carries planters in strips of 8 to 20 kN/m².</p>
-      <dl class="facts"><div><dt>Largest dimension</dt><dd>about 65 m</dd></div><div><dt>Levels</dt><dd>3, the top one landscaped</dd></div><div><dt>System</dt><dd>Trusses on axes K and M</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Largest dimension</dt><dd>about 65 m</dd></div><div><dt>Levels</dt><dd>3, the top one landscaped</dd></div><div><dt>System</dt><dd>Trusses on axes K and M</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
       <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>Construction stage</li><li>NBR 8800</li></ul>
     </div>
@@ -563,7 +567,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Sewage pumping station in a circular reinforced concrete shaft, with an internal antechamber wall, base slab and a grid of roof beams.</p>
       <p>Finite element shell model with two load hypotheses and six ultimate combinations. For each element: peak forces and moments, required reinforcement per face and direction, and crack width checks.</p>
-      <dl class="facts"><div><dt>Elements</dt><dd>Circular wall, wall 1, slabs and beams</dd></div><div><dt>Peak axial force</dt><dd>−70.11 tf/m in the circular wall</dd></div><div><dt>Peak moment</dt><dd>−30.46 tf·m/m in the base slab</dd></div><div><dt>Code</dt><dd>NBR 6118:2014</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, SLS and ULS checks to ABNT NBR 6118, calculation report</dd></div><div><dt>Elements</dt><dd>Circular wall, wall 1, slabs and beams</dd></div><div><dt>Peak axial force</dt><dd>−70.11 tf/m in the circular wall</dd></div><div><dt>Peak moment</dt><dd>−30.46 tf·m/m in the base slab</dd></div><div><dt>Code</dt><dd>NBR 6118:2014</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
       
       <ul class="tags"><li>Finite elements</li><li>Reinforced concrete</li><li>Cracking</li></ul>
     </div>
@@ -580,7 +584,7 @@ body{padding-top:46px}
     <div class="desc">
       <p class="lead">Pumping station with three circular concrete shafts (pump well, grit chamber and inlet), designed with the classical theories for tanks.</p>
       <p>Walls designed with Timoshenko’s theory and the Hangan-Soare method, under soil pressure, internal and external water pressure and ground surcharge. Roofs and base slabs treated as circular plates, with minimum reinforcement governing in most elements.</p>
-      <dl class="facts"><div><dt>Shafts</dt><dd>Pump well, grit chamber and inlet</dd></div><div><dt>Concrete</dt><dd>fck = 40 MPa, CA-50 steel</dd></div><div><dt>Soil</dt><dd>ka = 0.40</dd></div><div><dt>Surcharge</dt><dd>5 kN/m² on slab and ground</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, SLS and ULS checks to ABNT NBR 6118, calculation report</dd></div><div><dt>Shafts</dt><dd>Pump well, grit chamber and inlet</dd></div><div><dt>Concrete</dt><dd>fck = 40 MPa, CA-50 steel</dd></div><div><dt>Soil</dt><dd>ka = 0.40</dd></div><div><dt>Surcharge</dt><dd>5 kN/m² on slab and ground</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
       
       <ul class="tags"><li>Hangan-Soare</li><li>Timoshenko</li><li>Reinforced concrete</li></ul>
     </div>
