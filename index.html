@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>João Feltrin structural portfolio</title>
-<meta name="claude:search" content="Structural engineering portfolio of João Feltrin. Tabs for steel structures, bridges, tanks and shafts, and BIM management. Steel structures are 3D models you can drag to rotate, that turn, grow and shrink as you scroll and makes room for the description, design data and analysis figures. Off-white page with dark text, scrollytelling.">
+<meta name="claude:search" content="Structural engineering portfolio of João Feltrin. Tabs for steel structures, bridges, tanks and shafts, and BIM management. Steel structures are rotating 3D models that grow and shrink as you scroll and makes room for the description, design data and analysis figures. Off-white page with dark text, scrollytelling.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -89,8 +89,8 @@ body{padding-top:46px}
   <div>
     <p class="kicker">Portfolio · Structural engineering</p>
     <h1>João <em>Feltrin</em></h1>
-    <p class="bio">Civil engineer from Unesp, with a specialisation in steel structures and a master’s in Structural Engineering in progress at EESC-USP. Below is a selection of structures I took part in designing, in steel and in reinforced concrete. Steel structures are shown as 3D analysis models, which turn as you scroll and can be dragged; bridges, tanks and shafts, and BIM management have their own tabs. On the sanitation side, more than 120 pumping-station shafts designed.</p>
-    <p class="hint">Each model turns, grows and makes room for the data. Drag a model to rotate it.</p>
+    <p class="bio">Civil engineer from Unesp, with a specialisation in steel structures and a master’s in Structural Engineering in progress at EESC-USP. Below is a selection of structures I took part in designing, in steel and in reinforced concrete. Steel structures are shown as rotating 3D analysis models; bridges, tanks and shafts, and BIM management have their own tabs. On the sanitation side, more than 120 pumping-station shafts designed.</p>
+    <p class="hint">Each model rotates, grows and makes room for the data.</p>
     <a class="cue" href="#school-structure-1"><span>Scroll down</span><i aria-hidden="true"></i></a>
   </div>
   <nav aria-label="Sections"><ol class="cards"><li><a href="#steel"><span class="num">01</span><span class="it">Steel structures</span><span class="ic">3D analysis models · 14 projects</span></a></li><li><a href="#bridges"><span class="num">02</span><span class="it">Bridges</span><span class="ic">Footbridge model and bridge drawings · 1 project + drawings</span></a></li><li><a href="#tanks"><span class="num">03</span><span class="it">Tanks &amp; shafts</span><span class="ic">More than 120 shafts designed · 2 projects + drawings</span></a></li><li><a href="#bim"><span class="num">04</span><span class="it">BIM management</span><span class="ic">Coordination and model delivery · 3 projects</span></a></li></ol></nav>
@@ -163,7 +163,7 @@ body{padding-top:46px}
 .m3d canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 .m3d.drag canvas{cursor:grabbing}
 .m3d-hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:500 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);pointer-events:none;white-space:nowrap}
-.m3d:not(.ready) .m3d-hint::before{content:"Loading 3D model · "}
+.m3d.ready .m3d-hint{display:none}
 .legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:14px 0 0;font:400 .72rem/1.2 var(--mono);color:var(--mute)}
 .legend li{display:flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;display:block;background:var(--c)}
@@ -187,7 +187,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">01</span> Steel structure · Building</p>
       <h2>School structure I</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-02.json"><canvas role="img" aria-label="3D analysis model of the School structure I structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-02.json"><canvas role="img" aria-label="3D analysis model of the School structure I structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Steel structure for a building’s walkways: plate girders and solid-web columns with a trussed system, repeated from the 6th to the 13th floor and checked along two frame axes.</p>
       <p>The STRAP 2023 model carries self-weight, the concrete slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. Checks cover member resistance, buckling restraints and serviceability deflections.</p>
@@ -204,7 +204,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">02</span> Steel structure · Building</p>
       <h2>School structure II</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-01.json"><canvas role="img" aria-label="3D analysis model of the School structure II structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-01.json"><canvas role="img" aria-label="3D analysis model of the School structure II structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Building frame of rolled W beams on circular tube columns, with a floor level and a roof grid above it.</p>
       
@@ -221,7 +221,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">03</span> Steel structure · Building</p>
       <h2>Multi-storey building I</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-11.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building I structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-11.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building I structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Multi-storey steel building frame: welded VS girders and rolled W beams on a regular column grid, about 40 m tall.</p>
       
@@ -238,7 +238,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">04</span> Steel structure · Building</p>
       <h2>Multi-storey building II</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-12.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building II structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-12.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building II structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">A second sector of the same building: a multi-storey frame of rolled W beams, about 45 m tall.</p>
       
@@ -255,7 +255,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">05</span> Steel structure · Façade</p>
       <h2>Roof crown</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-03.json"><canvas role="img" aria-label="3D perspective of the roof crown structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-03.json"><canvas role="img" aria-label="3D perspective of the roof crown structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Steel façade frame at the top of the building. A ring of cantilevered beams on solid-web columns, exposed to wind all the way around.</p>
       <p>Wind governs the design: a dynamic pressure of 1.22 kN/m², with pressure coefficients up to 2.0 on the cantilevered parts and 0.80 elsewhere on the roof. Finishes and roofing add 0.50 kN/m² and live load 0.25 kN/m².</p>
@@ -272,7 +272,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">06</span> Steel structure · Façade</p>
       <h2>Facade frame</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-04.json"><canvas role="img" aria-label="3D analysis model of the Facade frame structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-04.json"><canvas role="img" aria-label="3D analysis model of the Facade frame structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Steel facade frame on H-section columns with W beams and cold-formed secondary members, plus a lower wing in cold-formed trusses.</p>
       
@@ -306,7 +306,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">08</span> Steel structure · Roof</p>
       <h2>Truss roof</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-13.json"><canvas role="img" aria-label="3D analysis model of the Truss roof structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-13.json"><canvas role="img" aria-label="3D analysis model of the Truss roof structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Steel roof in cold-formed channel trusses and purlins on rolled H-section columns.</p>
       
@@ -323,7 +323,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">09</span> Steel structure · Cold-formed</p>
       <h2>Light-steel building</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-05.json"><canvas role="img" aria-label="3D analysis model of the Light-steel building structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-05.json"><canvas role="img" aria-label="3D analysis model of the Light-steel building structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Large light-steel building made almost entirely of cold-formed channels, with stepped roof levels over a footprint of about 120 × 70 m.</p>
       
@@ -340,7 +340,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">10</span> Steel structure · Industrial</p>
       <h2>Industrial platform</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-07.json"><canvas role="img" aria-label="3D analysis model of the Industrial platform structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-07.json"><canvas role="img" aria-label="3D analysis model of the Industrial platform structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Industrial towers linked by an inclined gallery, in rolled W sections braced with double angles, about 30 m tall.</p>
       
@@ -357,7 +357,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">11</span> Steel structure · Warehouse</p>
       <h2>Warehouse 1</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-14.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 1 structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-14.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 1 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Warehouse complex of welded I frames with double-angle trusses and Z purlins. It was modelled in two parts, joined here, and runs for about 310 m.</p>
       
@@ -374,7 +374,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">12</span> Steel structure · Warehouse</p>
       <h2>Warehouse 14</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-15.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 14 structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-15.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 14 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Warehouse bay of welded I frames and rolled W beams, with Z purlins and rod bracing.</p>
       
@@ -391,7 +391,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">13</span> Steel structure · Warehouse</p>
       <h2>Warehouse 15</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-16.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 15 structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-16.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 15 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Long, narrow warehouse bay: welded VS frames at regular spacing, Z purlins and girts, and cross-bracing in angles and rods.</p>
       
@@ -426,7 +426,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">01</span> Steel structure · Footbridge</p>
       <h2>Three-level footbridge</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-06.json"><canvas role="img" aria-label="3D analysis model of the three-level footbridge structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-06.json"><canvas role="img" aria-label="3D analysis model of the three-level footbridge structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Three-level trussed footbridge linking two building blocks, with concrete slabs on steel beams and about 65 m along its largest dimension.</p>
       <p>Wind to NBR 6123:2023, Class C and Category III, also applied during the construction stage. Each level takes 3.00 kN/m² of slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. The top level carries planters in strips of 8 to 20 kN/m².</p>
@@ -489,7 +489,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">01</span> BIM · Revit model</p>
       <h2>Port buildings</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-08.json" data-yaw0="1.0" data-span="1.15"><canvas role="img" aria-label="3D view of the Port buildings Revit model"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-08.json" data-yaw0="1.0" data-span="1.15"><canvas role="img" aria-label="3D view of the Port buildings Revit model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       
       
@@ -506,7 +506,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">02</span> BIM · Revit model</p>
       <h2>Building module</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-09.json"><canvas role="img" aria-label="3D view of the Building module Revit model"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-09.json"><canvas role="img" aria-label="3D view of the Building module Revit model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       
       
@@ -523,7 +523,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">03</span> BIM · Revit model</p>
       <h2>Building model</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-10.json"><canvas role="img" aria-label="3D view of the Building model Revit model"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="hero m3d" data-model="models/model-10.json"><canvas role="img" aria-label="3D view of the Building model Revit model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       
       
@@ -622,14 +622,16 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
     gl.disable(gl.BLEND); gl.depthMask(true);
     var ctx=cv.getContext('2d'); ctx.clearRect(0,0,w,h); ctx.drawImage(glc,0,0);
   }
+  var T=0, spin=false;
   function view3d(o,q){
     if(!o.url||o.st<0) return;
     if(o.st===0){load(o);return}
     if(o.st!==2) return;
-    var yaw=o.yaw0+q*o.span+o.uy, pitch=Math.max(-.2,Math.min(1.2,.42+o.up));
+    /* rotação contínua no tempo; o modelo largo balança em torno da vista lateral */
+    var yaw=(rm.matches ? o.yaw0+.25*o.span : o.wide ? o.yaw0+o.span*(.5+.5*Math.sin(T*.35)) : o.yaw0+T*.32)+o.uy, pitch=Math.max(-.2,Math.min(1.2,.42+o.up));
     var key=yaw.toFixed(3)+pitch.toFixed(3)+o.cv.clientWidth;
     if(key===o.k3&&!o.dirty) return;
-    o.k3=key; o.dirty=false; render(o,yaw,pitch);
+    o.k3=key; o.dirty=false; render(o,yaw,pitch); if(!rm.matches) spin=true;
   }
   secs.forEach(function(o){
     if(!o.cv) return;
@@ -655,7 +657,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
     sy=scrollY; kick();
   }
   function frame(now){
-    raf=0;
+    raf=0; T=now/1000; spin=false;
     /* rolagem suavizada: o valor segue a posição real com amortecimento, independente da taxa de quadros */
     var dt=Math.min(64,now-(t0||now)); t0=now;
     var target=scrollY, k=1-Math.exp(-dt/95);
@@ -695,7 +697,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
     var ch=target>vh*.25; if(ch!==cueOff){cueOff=ch;cue.classList.toggle('hide',ch)}
     var st=target>vh*.8; if(st!==topOn){topOn=st;totop.classList.toggle('show',st)}
     if(cur!==curIdx){curIdx=cur;rail.forEach(function(a,i){a.classList.toggle('cur',i===cur)})}
-    if(sy!==target || secs.some(function(o){return o.dirty&&o.st===2})) raf=requestAnimationFrame(frame); else t0=0;
+    if(sy!==target || spin || secs.some(function(o){return o.dirty&&o.st===2})) raf=requestAnimationFrame(frame); else t0=0;
   }
   var totop=document.getElementById('totop'), topOn=false;
   var cue=document.querySelector('.cue'), cueOff=false;
@@ -703,6 +705,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
   function kick(){if(!raf) raf=requestAnimationFrame(frame)}
   addEventListener('scroll',kick,{passive:true});
   addEventListener('resize',mode);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden) kick()});
   addEventListener('load',function(){secs.forEach(function(o){o.last=''});kick()});
   if(rm.addEventListener) rm.addEventListener('change',mode);
   /* ---- Abas: cada aba é um painel; o endereço (#steel, #bridges, #tanks ou o id de um projeto) escolhe o painel ---- */
