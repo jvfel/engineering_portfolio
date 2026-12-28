@@ -504,9 +504,9 @@ body{padding-top:46px}
     <div class="desc">
       
       
-      <dl class="facts"><div><dt>Authoring</dt><dd>Revit, exported to IFC</dd></div><div><dt>Elements</dt><dd>about 22</dd></div><div><dt>Disciplines</dt><dd>Architecture with structure</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns and beams</li><li><i style="--c:#2f5fb3"></i>Glazing and curtain walls</li><li><i style="--c:#93a1b0"></i>Walls, slabs and roof</li><li><i style="--c:#d08a2e"></i>Stairs, railings and doors</li></ul>
-      <ul class="tags"><li>Revit</li><li>IFC</li><li>3D model</li></ul>
+      <dl class="facts"><div><dt>Authoring</dt><dd>Revit for architecture; plumbing and electrical as IFC</dd></div><div><dt>Elements</dt><dd>about 140</dd></div><div><dt>Disciplines</dt><dd>Architecture, plumbing and electrical, federated on shared coordinates</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns and beams</li><li><i style="--c:#2f5fb3"></i>Glazing and curtain walls</li><li><i style="--c:#93a1b0"></i>Walls, slabs and roof</li><li><i style="--c:#d08a2e"></i>Stairs, railings and doors</li><li><i style="--c:#12998a"></i>Plumbing and drainage</li><li><i style="--c:#db2b45"></i>Electrical</li></ul>
+      <ul class="tags"><li>Revit</li><li>IFC</li><li>Federated model</li></ul>
     </div>
     
   </div>
@@ -556,7 +556,7 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
 
   /* ---- Visualizador 3D: um único contexto WebGL fora da tela, copiado para o canvas de cada projeto ---- */
   var glc=document.createElement('canvas'), gl=null, uR, uS, uC, uA, glOK=null;
-  var COL=[[.105,.165,.227],[.184,.373,.702],[.576,.631,.69],[.816,.541,.18]];
+  var COL=[[.105,.165,.227],[.184,.373,.702],[.576,.631,.69],[.816,.541,.18],[.07,.6,.52],[.86,.17,.27]];
   function initGL(){
     if(glOK!==null) return glOK;
     gl=glc.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
