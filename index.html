@@ -105,7 +105,7 @@ body{padding-top:46px}
     <p class="hint">Each model rotates, grows and makes room for the data.</p>
     <a class="cue" href="#port-buildings"><span>Scroll down</span><i aria-hidden="true"></i></a>
   </div>
-  <nav aria-label="Sections"><ol class="cards"><li><a href="#bim"><span class="num">01</span><span class="it">BIM management</span><span class="ic">Coordination and model delivery · 4 projects</span></a></li><li><a href="#steel"><span class="num">02</span><span class="it">Steel structures</span><span class="ic">3D analysis models · 14 projects</span></a></li><li><a href="#bridges"><span class="num">03</span><span class="it">Bridges</span><span class="ic">Footbridge model and bridge drawings · 1 project + drawings</span></a></li><li><a href="#tanks"><span class="num">04</span><span class="it">Tanks &amp; shafts</span><span class="ic">More than 120 shafts designed · 2 projects + drawings</span></a></li></ol></nav>
+  <nav aria-label="Sections"><ol class="cards"><li><a href="#bim"><span class="num">01</span><span class="it">BIM management</span><span class="ic">Coordination and model delivery · 4 projects</span></a></li><li><a href="#steel"><span class="num">02</span><span class="it">Steel structures</span><span class="ic">3D analysis models · 15 projects</span></a></li><li><a href="#bridges"><span class="num">03</span><span class="it">Bridges</span><span class="ic">Bridge, viaduct and footbridge models · 4 projects + drawings</span></a></li><li><a href="#tanks"><span class="num">04</span><span class="it">Tanks &amp; shafts</span><span class="ic">More than 120 shafts designed · 2 projects + drawings</span></a></li></ol></nav>
 </header>
 
 <style>
@@ -172,10 +172,12 @@ body{padding-top:46px}
 .pin .hero{--dir:-1;position:absolute;left:50%;top:58%;z-index:2;width:min(86vw,calc(76vh * var(--ar)));
   transform:translate(-50%,-50%) scale(.38);backface-visibility:hidden}
 .pin .flip .hero{--dir:1}
-.pin .desc{position:absolute;top:17vh;bottom:4vh;right:4vw;width:min(41vw,560px);display:flex;flex-direction:column;justify-content:center;
+.pin .desc{position:absolute;top:max(17vh,calc(var(--ht,0px) + 1.2vh));bottom:4vh;right:4vw;width:min(41vw,560px);display:flex;flex-direction:column;justify-content:center;
   opacity:0;z-index:3;will-change:transform,opacity}
-.pin .flip .desc{right:auto;left:4vw;top:27vh}
-.pin .desc{font-size:clamp(.86rem,min(1.15vw,2.05vh),1.06rem)}
+.pin .flip .desc{right:auto;left:4vw;top:max(27vh,calc(var(--ht,0px) + 1.2vh))}
+.pin .desc{font-size:calc(clamp(.86rem,min(1.15vw,2.05vh),1.06rem)*var(--fs,1));justify-content:safe center}
+.pin .proj.tight .desc>p:not(.lead){display:none}
+.pin .proj.tight .facts>div{padding-top:5px;padding-bottom:5px}
 .pin .lead{font-size:1.2em}
 .pin .figs{position:absolute;left:3vw;width:46vw;top:50vh;bottom:3.5vh;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2vh 1vw;z-index:2;
   pointer-events:none}
@@ -212,7 +214,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">01</span> BIM · Revit model</p>
       <h2>Port buildings</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-09.json" data-yaw0="1.0" data-span="1.15"><canvas role="img" aria-label="3D view of the Port buildings Revit model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-13.json" data-yaw0="1.0" data-span="1.15"><canvas role="img" aria-label="3D view of the Port buildings Revit model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       
       
@@ -223,13 +225,13 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs " id="port-module" style="--ar:1.6000">
+<section class="proj flip nofigs " id="port-access-gatehouse" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">02</span> BIM · Revit model</p>
-      <h2>Building module</h2>
+      <h2>Port access gatehouse</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-10.json"><canvas role="img" aria-label="3D view of the Building module Revit model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-14.json"><canvas role="img" aria-label="3D view of the port access gatehouse"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       
       
@@ -240,13 +242,13 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs " id="revit-model-3" style="--ar:1.6000">
+<section class="proj  nofigs " id="port-administration-building" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
       <p class="eyebrow"><span class="num">03</span> BIM · Revit model</p>
-      <h2>Building model</h2>
+      <h2>Port administration building</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-11.json"><canvas role="img" aria-label="3D view of the Building model Revit model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-15.json"><canvas role="img" aria-label="3D view of the port administration building"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       
       
@@ -263,7 +265,7 @@ body{padding-top:46px}
       <p class="eyebrow"><span class="num">04</span> BIM · Federated model</p>
       <h2>Hospital plumbing</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-05.json"><canvas role="img" aria-label="3D view of the hospital plumbing model inside the translucent architecture"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-09.json"><canvas role="img" aria-label="3D view of the hospital plumbing model inside the translucent architecture"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Coordination of the clash detection between architecture and plumbing, and modelling of revision zero of the plumbing design.</p>
       
@@ -290,32 +292,49 @@ body{padding-top:46px}
   <div class="notes"><article class="note"><p class="eyebrow">Infrastructure · Revit</p><h3>Port, basic design</h3><ul><li>Coordination of the federated models of several buildings at the port</li><li>Organisation of the deliveries of Revit and CAD files at basic-design stage</li><li>Compatibility between disciplines</li></ul></article><article class="note"><p class="eyebrow">Building · Sanitary systems</p><h3>Hospital, over 10,000 m²</h3><ul><li>Led the sewage design, coordinating a team of interns</li><li>Modelled the plumbing in Revit and built the federated model with the architecture</li><li>Used the federated model for clash detection between the two disciplines</li></ul></article><article class="note"><p class="eyebrow">University outreach</p><h3>BIM implementation programme</h3><ul><li>Founded and led a programme that brought BIM into small firms, with a team of 22</li><li>BIM maturity assessment using a matrix based on LOD</li></ul></article></div>
 </section></div>
 <div class="pane" id="pane-steel"><div class="intro roleblock"><h2>Role as structural designer in these projects</h2><ul><li>Building the analysis model</li><li>Setting the boundary conditions</li><li>Applying loads and defining the load combinations</li><li>Computing wind actions</li><li>Checking deflections at the serviceability limit state</li><li>Checking the ultimate limit state to ABNT NBR 6118 and ABNT NBR 8800</li><li>Designing some connections in IDEA StatiCa</li><li>Writing the calculation report</li></ul></div>
-<section class="proj  nofigs " id="school-structure-1" style="--ar:1.6000">
+<section class="proj  nofigs " id="steel-competition-building" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">01</span> Steel structure · Building</p>
-      <h2>School structure I</h2>
+      <p class="eyebrow"><span class="num">01</span> Steel structure · Competition</p>
+      <h2>Competition building</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-02.json"><canvas role="img" aria-label="3D analysis model of the School structure I structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-05.json"><canvas role="img" aria-label="3D view of the steel building frame"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
-      <p class="lead">Steel structure for a building’s walkways: plate girders and solid-web columns with a trussed system, repeated from the 6th to the 13th floor and checked along two frame axes.</p>
-      <p>The STRAP 2023 model carries self-weight, the concrete slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. Checks cover member resistance, buckling restraints and serviceability deflections.</p>
-      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Floors</dt><dd>6th to 13th</dd></div><div><dt>Sections</dt><dd>CS, CVS and W (W530×72, W410×46.1)</dd></div><div><dt>Max. deflection, SLS 1</dt><dd>18.73 mm on Axis 2</dd></div></dl>
-      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
-      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li><li>NBR 8800</li></ul>
+      <p class="lead">Steel building frame awarded an honourable mention in a competition of the Brazilian Centre for Steel Construction (CBCA).</p>
+      
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Award</dt><dd>Honourable mention, CBCA competition</dd></div><div><dt>Sections</dt><dd>HP310 columns, W200 and W360 beams, cold-formed U and Z sections</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns, piers and piles</li><li><i style="--c:#2f5fb3"></i>Beams and girders</li><li><i style="--c:#93a1b0"></i>Slabs and walls</li><li><i style="--c:#d08a2e"></i>Secondary members</li></ul>
+      <ul class="tags"><li>SCIA Engineer</li><li>Steel</li><li>NBR 8800</li></ul>
     </div>
     
   </div>
 </section>
-<section class="proj flip nofigs " id="school-structure-2" style="--ar:1.6000">
+<section class="proj flip nofigs " id="school-building-1" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">02</span> Steel structure · Building</p>
-      <h2>School structure II</h2>
+      <p class="eyebrow"><span class="num">02</span> Steel structure · School</p>
+      <h2>School building I</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-01.json"><canvas role="img" aria-label="3D analysis model of the School structure II structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-19.json"><canvas role="img" aria-label="3D view of the school building steel structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
-      <p class="lead">Building frame of rolled W beams on circular tube columns, with a floor level and a roof grid above it.</p>
+      <p class="lead">Steel structure for a school building: rolled W beams with trusses in square hollow sections and double cold-formed lipped channels.</p>
+      
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Plan</dt><dd>about 35 × 35 m</dd></div><div><dt>Sections</dt><dd>W310 to W530 beams, SHS 100×4.5, double lipped channels 150×60×20</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns, piers and piles</li><li><i style="--c:#2f5fb3"></i>Beams and girders</li><li><i style="--c:#93a1b0"></i>Slabs and walls</li><li><i style="--c:#d08a2e"></i>Secondary members</li></ul>
+      <ul class="tags"><li>SCIA Engineer</li><li>Steel</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs " id="school-building-2" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">03</span> Steel structure · School</p>
+      <h2>School building II</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-03.json"><canvas role="img" aria-label="3D view of the school building ii"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">School building frame of rolled W beams on circular tube columns, with a floor level and a roof grid above it.</p>
       
       <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 55 × 25 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 180 members</dd></div><div><dt>Main sections</dt><dd>W410×38.8, W410×46.1, W530×92, tube 273×9.3</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li></ul>
@@ -324,13 +343,30 @@ body{padding-top:46px}
     
   </div>
 </section>
+<section class="proj flip nofigs " id="hospital-wing-extension" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">04</span> Steel structure · Hospital</p>
+      <h2>Hospital wing extension</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-04.json"><canvas role="img" aria-label="3D view of the hospital wing extension"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Steel structure for the extension of a hospital wing: plate girders and solid-web columns with a trussed system, repeated from the 6th to the 13th floor and checked along two frame axes.</p>
+      <p>The STRAP 2023 model carries self-weight, the concrete slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. Checks cover member resistance, buckling restraints and serviceability deflections.</p>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Floors</dt><dd>6th to 13th</dd></div><div><dt>Sections</dt><dd>CS, CVS and W (W530×72, W410×46.1)</dd></div><div><dt>Max. deflection, SLS 1</dt><dd>18.73 mm on Axis 2</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section>
 <section class="proj  nofigs " id="multi-storey-building-1" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">03</span> Steel structure · Building</p>
+      <p class="eyebrow"><span class="num">05</span> Steel structure · Building</p>
       <h2>Multi-storey building I</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-12.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building I structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-16.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building I structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Multi-storey steel building frame: welded VS girders and rolled W beams on a regular column grid, about 40 m tall.</p>
       
@@ -344,10 +380,10 @@ body{padding-top:46px}
 <section class="proj flip nofigs " id="multi-storey-building-2" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">04</span> Steel structure · Building</p>
+      <p class="eyebrow"><span class="num">06</span> Steel structure · Building</p>
       <h2>Multi-storey building II</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-13.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building II structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-17.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building II structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">A second sector of the same building: a multi-storey frame of rolled W beams, about 45 m tall.</p>
       
@@ -361,10 +397,10 @@ body{padding-top:46px}
 <section class="proj  nofigs " id="crown" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">05</span> Steel structure · Façade</p>
+      <p class="eyebrow"><span class="num">07</span> Steel structure · Façade</p>
       <h2>Roof crown</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-03.json"><canvas role="img" aria-label="3D perspective of the roof crown structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-06.json"><canvas role="img" aria-label="3D perspective of the roof crown structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Steel façade frame at the top of the building. A ring of cantilevered beams on solid-web columns, exposed to wind all the way around.</p>
       <p>Wind governs the design: a dynamic pressure of 1.22 kN/m², with pressure coefficients up to 2.0 on the cantilevered parts and 0.80 elsewhere on the roof. Finishes and roofing add 0.50 kN/m² and live load 0.25 kN/m².</p>
@@ -378,10 +414,10 @@ body{padding-top:46px}
 <section class="proj flip nofigs " id="facade-frame" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">06</span> Steel structure · Façade</p>
+      <p class="eyebrow"><span class="num">08</span> Steel structure · Façade</p>
       <h2>Facade frame</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-04.json"><canvas role="img" aria-label="3D analysis model of the Facade frame structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-08.json"><canvas role="img" aria-label="3D analysis model of the Facade frame structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Steel facade frame on H-section columns with W beams and cold-formed secondary members, plus a lower wing in cold-formed trusses.</p>
       
@@ -395,7 +431,7 @@ body{padding-top:46px}
 <section class="proj  nofigs " id="pergola" style="--ar:1.5629">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">07</span> Steel structure · Roof</p>
+      <p class="eyebrow"><span class="num">09</span> Steel structure · Roof</p>
       <h2>Pergola</h2>
     </header>
     <div class="hero"><img src="img/pergola.webp" alt="3D perspective of the pergola structure" width="1280" height="819" decoding="async"></div>
@@ -409,15 +445,15 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs " id="truss-roof" style="--ar:1.6000">
+<section class="proj flip nofigs " id="fuel-station-structure" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">08</span> Steel structure · Roof</p>
-      <h2>Truss roof</h2>
+      <p class="eyebrow"><span class="num">10</span> Steel structure · Fuel station</p>
+      <h2>Fuel station structure</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-14.json"><canvas role="img" aria-label="3D analysis model of the Truss roof structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-18.json"><canvas role="img" aria-label="3D view of the fuel station structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
-      <p class="lead">Steel roof in cold-formed channel trusses and purlins on rolled H-section columns.</p>
+      <p class="lead">Steel roof for a fuel station, in cold-formed channel trusses and purlins on rolled H-section columns.</p>
       
       <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 25 × 20 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 1,100 members</dd></div><div><dt>Main sections</dt><dd>U 50×25, U 100×40, Ue 150×60, W200, HP250</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
@@ -426,15 +462,15 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs " id="light-steel" style="--ar:1.6000">
+<section class="proj  nofigs " id="hypermarket-structure" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">09</span> Steel structure · Cold-formed</p>
-      <h2>Light-steel building</h2>
+      <p class="eyebrow"><span class="num">11</span> Steel structure · Retail</p>
+      <h2>Hypermarket structure</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-06.json"><canvas role="img" aria-label="3D analysis model of the Light-steel building structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-10.json"><canvas role="img" aria-label="3D view of the hypermarket structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
-      <p class="lead">Large light-steel building made almost entirely of cold-formed channels, with stepped roof levels over a footprint of about 120 × 70 m.</p>
+      <p class="lead">Large hypermarket structure made almost entirely of cold-formed channels, with stepped roof levels over a footprint of about 120 × 70 m.</p>
       
       <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 120 × 70 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 3,500 members</dd></div><div><dt>Main sections</dt><dd>U 140×40, Ue 75×40, U 140×60, Ue 200×75</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
@@ -446,10 +482,10 @@ body{padding-top:46px}
 <section class="proj flip nofigs " id="platform" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">10</span> Steel structure · Industrial</p>
+      <p class="eyebrow"><span class="num">12</span> Steel structure · Industrial</p>
       <h2>Industrial platform</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-08.json"><canvas role="img" aria-label="3D analysis model of the Industrial platform structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-12.json"><canvas role="img" aria-label="3D analysis model of the Industrial platform structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Industrial towers linked by an inclined gallery, in rolled W sections braced with double angles, about 30 m tall.</p>
       
@@ -460,15 +496,15 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs " id="warehouse-1" style="--ar:1.6000">
+<section class="proj  nofigs " id="industrial-complex-1" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">11</span> Steel structure · Warehouse</p>
-      <h2>Warehouse 1</h2>
+      <p class="eyebrow"><span class="num">13</span> Steel structure · Industrial</p>
+      <h2>Industrial complex, part 1</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-15.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 1 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-20.json"><canvas role="img" aria-label="3D view of the industrial complex, part 1"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
-      <p class="lead">Warehouse complex of welded I frames with double-angle trusses and Z purlins. It was modelled in two parts, joined here, and runs for about 310 m.</p>
+      <p class="lead">Industrial complex of welded I frames with double-angle trusses and Z purlins. It was modelled in two parts, joined here, and runs for about 310 m.</p>
       
       <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Footprint</dt><dd>about 310 × 90 m</dd></div><div><dt>Height</dt><dd>about 35 m</dd></div><div><dt>Members</dt><dd>about 8,100 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×350, W310×44.5, 2L 3&quot;×1/4&quot;, Z 290</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
@@ -477,13 +513,13 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj flip nofigs " id="warehouse-14" style="--ar:1.6000">
+<section class="proj flip nofigs " id="industrial-complex-2" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">12</span> Steel structure · Warehouse</p>
-      <h2>Warehouse 14</h2>
+      <p class="eyebrow"><span class="num">14</span> Steel structure · Industrial</p>
+      <h2>Industrial complex, part 2</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-16.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 14 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-21.json"><canvas role="img" aria-label="3D view of the industrial complex, part 2"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Warehouse bay of welded I frames and rolled W beams, with Z purlins and rod bracing.</p>
       
@@ -494,13 +530,13 @@ body{padding-top:46px}
     
   </div>
 </section>
-<section class="proj  nofigs " id="warehouse-15" style="--ar:1.6000">
+<section class="proj  nofigs " id="industrial-complex-3" style="--ar:1.6000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">13</span> Steel structure · Warehouse</p>
-      <h2>Warehouse 15</h2>
+      <p class="eyebrow"><span class="num">15</span> Steel structure · Industrial</p>
+      <h2>Industrial complex, part 3</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-17.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 15 structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-22.json"><canvas role="img" aria-label="3D view of the industrial complex, part 3"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Long, narrow warehouse bay: welded VS frames at regular spacing, Z purlins and girts, and cross-bracing in angles and rods.</p>
       
@@ -510,36 +546,70 @@ body{padding-top:46px}
     </div>
     
   </div>
-</section>
-<section class="proj flip nofigs " id="pipe-bridge" style="--ar:1.2495">
+</section></div>
+<div class="pane" id="pane-bridges"><div class="intro roleblock"><h2>Role as structural designer in bridge projects</h2><ul><li>Building the analysis model and applying the standard design vehicle (trem-tipo) loads</li><li>Checking the structure at each construction stage, not only in its final condition</li><li>Running modal analysis to obtain the natural frequencies of footbridges</li><li>Defining beam lengths so that the vessel on site could lift them</li><li>Choosing the foundation solution, with piles analysed by the Reese-Matlock method</li><li>Taking part in the decisions on construction methods</li><li>Developing hand calculations to compare against the software results</li><li>Writing the calculation report</li></ul></div>
+<section class="proj  nofigs " id="bridge-north-1" style="--ar:1.9000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">14</span> Steel structure · Water infrastructure</p>
-      <h2>Pipe bridge</h2>
+      <p class="eyebrow"><span class="num">01</span> Bridge · Northern Brazil</p>
+      <h2>Bridge in northern Brazil I</h2>
     </header>
-    <div class="hero"><img src="img/truss.webp" alt="Perspective of the pipe bridge truss model" width="1182" height="946" decoding="async"></div>
+    <div class="hero m3d" data-model="models/model-01.json"><canvas role="img" aria-label="3D view of the five-span bridge model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
-      <p class="lead">Steel space truss carrying a 600 mm water main over a stream, with a service walkway and root-pile foundations next to a railway.</p>
-      <p>The full pipe weighs 0.43 tf/m and rests on saddles every 5.40 m. Basic wind speed of 45 m/s and 1.5 kN/m² on the walkway. Each base sits on one 250 mm root pile, 8 m long, reinforced for the horizontal load and for a 15 cm construction eccentricity.</p>
-      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, boundary conditions, loads and combinations, wind, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Water main</dt><dd>Ø 600 mm</dd></div><div><dt>Steel</dt><dd>ASTM A572 Gr. 50 and A36</dd></div><div><dt>Deflection</dt><dd>6.20 mm (L/2322)</dd></div><div><dt>Foundation</dt><dd>1 root pile Ø 250 mm × 8 m per base</dd></div></dl>
+      <p class="lead">Road bridge in the north of Brazil: five spans of about 35 m on concrete I girders, about 175 m in total.</p>
       
-      <ul class="tags"><li>Cypecad</li><li>Steel</li><li>Root piles</li><li>NBR 8800</li></ul>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, standard design vehicle loads, construction stages, hand-calculation checks, calculation report</dd></div><div><dt>Length</dt><dd>about 175 m in five spans</dd></div><div><dt>Deck</dt><dd>Concrete I girders under a slab about 12 m wide</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns, piers and piles</li><li><i style="--c:#2f5fb3"></i>Beams and girders</li><li><i style="--c:#93a1b0"></i>Slabs and walls</li></ul>
+      <ul class="tags"><li>SCIA Engineer</li><li>Bridge</li><li>Concrete</li></ul>
     </div>
     
   </div>
-</section></div>
-<div class="pane" id="pane-bridges"><div class="intro roleblock"><h2>Role as structural designer in bridge projects</h2><ul><li>Building the analysis model and applying the standard design vehicle (trem-tipo) loads</li><li>Checking the structure at each construction stage, not only in its final condition</li><li>Running modal analysis to obtain the natural frequencies of footbridges</li><li>Defining beam lengths so that the vessel on site could lift them</li><li>Choosing the foundation solution, with piles analysed by the Reese-Matlock method</li><li>Taking part in the decisions on construction methods</li><li>Developing hand calculations to compare against the software results</li><li>Writing the calculation report</li></ul></div>
-<section class="proj  nofigs " id="footbridge" style="--ar:1.6000">
+</section>
+<section class="proj flip nofigs " id="bridge-north-2" style="--ar:1.9000">
   <div class="stage">
     <header class="phead">
-      <p class="eyebrow"><span class="num">01</span> Steel structure · Footbridge</p>
+      <p class="eyebrow"><span class="num">02</span> Bridge · Northern Brazil</p>
+      <h2>Bridge in northern Brazil II</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-07.json"><canvas role="img" aria-label="3D view of the five-span steel girder bridge model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Road bridge in the north of Brazil: five spans of about 30 m on welded steel plate girders under a concrete deck, about 150 m in total.</p>
+      
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, standard design vehicle loads, construction stages, hand-calculation checks, calculation report</dd></div><div><dt>Length</dt><dd>about 150 m in five spans</dd></div><div><dt>Deck</dt><dd>Welded VS 1200 steel girders under a slab about 13 m wide</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns, piers and piles</li><li><i style="--c:#2f5fb3"></i>Beams and girders</li><li><i style="--c:#93a1b0"></i>Slabs and walls</li><li><i style="--c:#d08a2e"></i>Secondary members</li></ul>
+      <ul class="tags"><li>SCIA Engineer</li><li>Bridge</li><li>Steel and concrete</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs " id="viaduct-sao-paulo" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">03</span> Viaduct · São Paulo</p>
+      <h2>Viaduct in São Paulo</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-02.json"><canvas role="img" aria-label="3D view of the viaduct model"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="desc">
+      <p class="lead">Viaduct in São Paulo: two parallel decks on piers founded on pile groups.</p>
+      
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, standard design vehicle loads, construction stages, hand-calculation checks, calculation report</dd></div><div><dt>Decks</dt><dd>Two parallel decks</dd></div><div><dt>Foundations</dt><dd>Pile groups under each pier</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns, piers and piles</li><li><i style="--c:#2f5fb3"></i>Beams and girders</li><li><i style="--c:#93a1b0"></i>Slabs and walls</li><li><i style="--c:#d08a2e"></i>Secondary members</li></ul>
+      <ul class="tags"><li>SCIA Engineer</li><li>Viaduct</li><li>Concrete</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs " id="footbridge" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">04</span> Steel structure · Footbridge</p>
       <h2>Three-level footbridge</h2>
     </header>
-    <div class="hero m3d" data-model="models/model-07.json"><canvas role="img" aria-label="3D analysis model of the three-level footbridge structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
+    <div class="hero m3d" data-model="models/model-11.json"><canvas role="img" aria-label="3D analysis model of the three-level footbridge structure"></canvas><span class="m3d-hint">Loading 3D model…</span></div>
     <div class="desc">
       <p class="lead">Three-level trussed footbridge linking two building blocks, with concrete slabs on steel beams and about 65 m along its largest dimension.</p>
       <p>Wind to NBR 6123:2023, Class C and Category III, also applied during the construction stage. Each level takes 3.00 kN/m² of slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. The top level carries planters in strips of 8 to 20 kN/m².</p>
-      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, loads and combinations, wind, modal analysis for natural frequencies, SLS and ULS checks to ABNT NBR 8800, calculation report</dd></div><div><dt>Largest dimension</dt><dd>about 65 m</dd></div><div><dt>Levels</dt><dd>3, the top one landscaped</dd></div><div><dt>System</dt><dd>Trusses on axes K and M</dd></div></dl>
+      <dl class="facts"><div><dt>Role</dt><dd>Analysis model, loads, wind, modal analysis for natural frequencies, SLS and ULS checks to NBR 8800, calculation report</dd></div><div><dt>Largest dimension</dt><dd>about 65 m</dd></div><div><dt>Levels</dt><dd>3, the top one landscaped</dd></div><div><dt>System</dt><dd>Trusses on axes K and M</dd></div></dl>
       <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
       <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>Construction stage</li><li>NBR 8800</li></ul>
     </div>
@@ -547,7 +617,7 @@ body{padding-top:46px}
   </div>
 </section>
 <section class="gal" id="bridge-drawings">
-  <header class="phead"><p class="eyebrow"><span class="num">02</span> Reinforced concrete · Bridges</p><h2>Bridge drawings</h2></header>
+  <header class="phead"><p class="eyebrow"><span class="num">05</span> Reinforced concrete · Bridges</p><h2>Bridge drawings</h2></header>
   <p class="lead"><span>Examples from bridge projects: foundation layout, substructure, deck plan and abutment details. Project and client data have been removed from the drawings.</span></p>
   <div class="prints"><figure><img src="img/print-9.webp" alt="Foundation layout, substructure and deck plan" loading="lazy"><figcaption>Foundation layout, substructure and deck plan</figcaption></figure><figure><img src="img/print-10.webp" alt="Abutment details" loading="lazy"><figcaption>Abutment details</figcaption></figure></div>
 </section></div>
@@ -594,7 +664,7 @@ body{padding-top:46px}
 
 </main>
 <button class="totop" id="totop" type="button"><i aria-hidden="true"></i><span>Back to top</span></button>
-<nav class="rail" aria-label="Project navigation"><a href="#port-buildings" title="Port buildings"><span>01</span></a><a href="#port-module" title="Building module"><span>02</span></a><a href="#revit-model-3" title="Building model"><span>03</span></a><a href="#hospital-plumbing" title="Hospital plumbing"><span>04</span></a><a href="#school-structure-1" title="School structure I"><span>01</span></a><a href="#school-structure-2" title="School structure II"><span>02</span></a><a href="#multi-storey-building-1" title="Multi-storey building I"><span>03</span></a><a href="#multi-storey-building-2" title="Multi-storey building II"><span>04</span></a><a href="#crown" title="Roof crown"><span>05</span></a><a href="#facade-frame" title="Facade frame"><span>06</span></a><a href="#pergola" title="Pergola"><span>07</span></a><a href="#truss-roof" title="Truss roof"><span>08</span></a><a href="#light-steel" title="Light-steel building"><span>09</span></a><a href="#platform" title="Industrial platform"><span>10</span></a><a href="#warehouse-1" title="Warehouse 1"><span>11</span></a><a href="#warehouse-14" title="Warehouse 14"><span>12</span></a><a href="#warehouse-15" title="Warehouse 15"><span>13</span></a><a href="#pipe-bridge" title="Pipe bridge"><span>14</span></a><a href="#footbridge" title="Three-level footbridge"><span>01</span></a><a href="#pumping-station-1" title="Pumping station I"><span>01</span></a><a href="#pumping-station-2" title="Pumping station II"><span>02</span></a></nav>
+<nav class="rail" aria-label="Project navigation"><a href="#port-buildings" title="Port buildings"><span>01</span></a><a href="#port-access-gatehouse" title="Port access gatehouse"><span>02</span></a><a href="#port-administration-building" title="Port administration building"><span>03</span></a><a href="#hospital-plumbing" title="Hospital plumbing"><span>04</span></a><a href="#steel-competition-building" title="Competition building"><span>01</span></a><a href="#school-building-1" title="School building I"><span>02</span></a><a href="#school-building-2" title="School building II"><span>03</span></a><a href="#hospital-wing-extension" title="Hospital wing extension"><span>04</span></a><a href="#multi-storey-building-1" title="Multi-storey building I"><span>05</span></a><a href="#multi-storey-building-2" title="Multi-storey building II"><span>06</span></a><a href="#crown" title="Roof crown"><span>07</span></a><a href="#facade-frame" title="Facade frame"><span>08</span></a><a href="#pergola" title="Pergola"><span>09</span></a><a href="#fuel-station-structure" title="Fuel station structure"><span>10</span></a><a href="#hypermarket-structure" title="Hypermarket structure"><span>11</span></a><a href="#platform" title="Industrial platform"><span>12</span></a><a href="#industrial-complex-1" title="Industrial complex, part 1"><span>13</span></a><a href="#industrial-complex-2" title="Industrial complex, part 2"><span>14</span></a><a href="#industrial-complex-3" title="Industrial complex, part 3"><span>15</span></a><a href="#bridge-north-1" title="Bridge in northern Brazil I"><span>01</span></a><a href="#bridge-north-2" title="Bridge in northern Brazil II"><span>02</span></a><a href="#viaduct-sao-paulo" title="Viaduct in São Paulo"><span>03</span></a><a href="#footbridge" title="Three-level footbridge"><span>04</span></a><a href="#pumping-station-1" title="Pumping station I"><span>01</span></a><a href="#pumping-station-2" title="Pumping station II"><span>02</span></a></nav>
 
 <style>
 footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;font:400 .78rem/1.5 var(--mono);color:var(--mute);background:var(--paper)}
@@ -784,6 +854,8 @@ footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;fo
   mode(); route(true);
 
 })();
+;(function(){function ht(){document.querySelectorAll('.proj').forEach(function(s){var h=s.querySelector('.phead'),d=s.querySelector('.desc');if(!h||!d||!h.offsetWidth)return;s.style.removeProperty('--ht');s.style.removeProperty('--fs');s.classList.remove('tight');if(!document.documentElement.classList.contains('pin')&&!document.body.classList.contains('pin')&&!s.closest('.pin'))return;if(s.classList.contains('wide'))return;var a=h.querySelector('h2').getBoundingClientRect(),b=d.getBoundingClientRect();if(!(b.left>a.right||b.right<a.left))s.style.setProperty('--ht',(h.offsetTop+h.offsetHeight)+'px');var k=1;while(d.scrollHeight>d.clientHeight+1&&k>.8){k-=.04;s.style.setProperty('--fs',k.toFixed(2))}if(d.scrollHeight>d.clientHeight+1){s.classList.add('tight');s.style.setProperty('--fs','.9');k=.9;while(d.scrollHeight>d.clientHeight+1&&k>.74){k-=.04;s.style.setProperty('--fs',k.toFixed(2))}}})}
+ht();addEventListener('resize',ht);addEventListener('hashchange',function(){setTimeout(ht,60)});document.fonts&&document.fonts.ready.then(ht);setTimeout(ht,400)})();
 </script>
 </body>
 </html>
