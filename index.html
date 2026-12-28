@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Feltrin structural portfolio</title>
+<meta name="claude:search" content="Structural engineering portfolio of João Feltrin. Tabs for steel structures, bridges, tanks and shafts, and BIM management. Steel structures are 3D models you can drag to rotate, that turn, grow and shrink as you scroll and makes room for the description, design data and analysis figures. Off-white page with dark text, scrollytelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plano: off-white com tinta escura e destaque azul, um só tema (as figuras são traço escuro sobre transparente).
+   Cada projeto é um palco fixo: a imagem cresce, depois encolhe para um lado e a descrição ocupa o outro. */
+:root{
+  color-scheme:light;
+  --paper:#f6f4ee; --sheet:#fdfcf8; --ink:#16212c; --mute:#5d6770; --line:#dcd8cd; --accent:#1d3f8f;
+  --display:"Saira Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3;transform:translateZ(0);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;background-position:-1px -1px}
+main,header.top,footer{position:relative;z-index:1}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.num{font:500 .8rem/1 var(--mono);color:var(--accent);letter-spacing:.04em}
+h1,h2{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.92;margin:0;text-wrap:balance;letter-spacing:-.005em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:clamp(28px,6vw,72px) clamp(16px,5vw,72px) clamp(32px,5vw,56px);display:grid;gap:clamp(28px,4vw,48px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}
+.top h1{font-size:clamp(3.4rem,10vw,8.6rem)}
+.top h1 em{font-style:normal;color:var(--accent)}
+.kicker{font:500 .8rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
+.bio{max-width:52ch;margin:22px 0 0;color:var(--ink)}
+.hint{font:500 .78rem/1.4 var(--mono);color:var(--mute);margin:22px 0 0;letter-spacing:.04em}
+.cue{position:fixed;left:50%;bottom:18px;z-index:6;translate:-50% 0;background:var(--paper);display:inline-flex;align-items:center;gap:12px;padding:11px 16px;border:1.5px solid var(--ink);text-decoration:none;transition:opacity .3s,visibility .3s;font:500 .78rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cue:hover{background:var(--ink);color:var(--paper)}
+.cue i{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-5px;animation:cue 1.4s ease-in-out infinite}
+.cue.hide{opacity:0;visibility:hidden}
+@keyframes cue{0%,100%{translate:0 0}50%{translate:0 6px}}
+.totop{position:fixed;right:18px;bottom:18px;z-index:6;display:inline-flex;align-items:center;gap:10px;padding:11px 14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);
+  font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--ink);color:var(--paper)}
+.totop i{width:8px;height:8px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-top:4px}
+.bar{position:fixed;top:0;left:0;right:0;height:46px;z-index:7;background:var(--paper);border-bottom:1.5px solid var(--ink);display:flex;align-items:stretch;justify-content:space-between;gap:16px;padding:0 clamp(16px,5vw,72px)}
+.bar .who{display:flex;align-items:center;font:700 1.15rem/1 var(--display);text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.tabs{display:flex;gap:2px;overflow-x:auto;min-width:0}
+.tabs a{display:flex;align-items:center;padding:0 14px;font:500 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+.tabs a::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;animation:dot 1.6s ease-in-out infinite}
+.tabs a.on::before,.tabs a.seen::before{display:none}
+@keyframes dot{0%,100%{box-shadow:0 0 0 0 rgba(29,63,143,.45)}60%{box-shadow:0 0 0 6px rgba(29,63,143,0)}}
+.cards a::after{content:"";grid-column:3;grid-row:1/3;align-self:center;width:10px;height:10px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-right:6px}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--accent);border-bottom-color:var(--accent)}
+@media (max-width:720px){
+  .bar{padding:0;gap:0}
+  .bar .who{display:none}
+  .tabs{flex:1;gap:0;overflow:visible}
+  .tabs a{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-space:normal;padding:0 4px;font-size:.6rem;line-height:1.2;letter-spacing:.06em;border-left:1px solid var(--line)}
+  .tabs a:first-child{border-left:0}
+  .tabs a::before{margin-right:4px;width:6px;height:6px}
+  .tabs a.on{background:var(--accent);color:var(--paper);border-bottom-color:var(--accent)}
+}
+body{padding-top:46px}
+.pane{display:none}.pane.on{display:block}
+.cards{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.cards a{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:16px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.cards .it{font:600 clamp(1.6rem,3.2vw,2.4rem)/1 var(--display);text-transform:uppercase}
+.cards .ic{grid-column:2;font:400 .76rem/1.3 var(--mono);color:var(--mute)}
+.cards a:hover .it,.cards a.on .it{color:var(--accent)}
+.index{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.index a{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.index .it{font:600 1.5rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.index .ic{font:400 .74rem/1.3 var(--mono);color:var(--mute);text-align:right}
+.index a:hover .it{color:var(--accent)}
+@media (max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.index .ic{display:none}.index a{grid-template-columns:2.4rem minmax(0,1fr)}}
+</style>
+<div class="bar"><a class="who" href="#top">João Feltrin</a><nav class="tabs" aria-label="Sections"><a href="#steel">Steel structures</a><a href="#bridges">Bridges</a><a href="#tanks">Tanks &amp; shafts</a><a href="#bim">BIM management</a></nav></div>
+<header class="top" id="top">
+  <div>
+    <p class="kicker">Portfolio · Structural engineering</p>
+    <h1>João <em>Feltrin</em></h1>
+    <p class="bio">Civil engineer from Unesp, with a specialisation in steel structures and a master’s in Structural Engineering in progress at EESC-USP. Below is a selection of structures I took part in designing, in steel and in reinforced concrete. Steel structures are shown as 3D analysis models, which turn as you scroll and can be dragged; bridges, tanks and shafts, and BIM management have their own tabs. On the sanitation side, more than 120 pumping-station shafts designed.</p>
+    <p class="hint">Each model turns, grows and makes room for the data. Drag a model to rotate it.</p>
+    <a class="cue" href="#school-structure-1"><span>Scroll down</span><i aria-hidden="true"></i></a>
+  </div>
+  <nav aria-label="Sections"><ol class="cards"><li><a href="#steel"><span class="num">01</span><span class="it">Steel structures</span><span class="ic">3D analysis models · 14 projects</span></a></li><li><a href="#bridges"><span class="num">02</span><span class="it">Bridges</span><span class="ic">Footbridge model and bridge drawings · 1 project + drawings</span></a></li><li><a href="#tanks"><span class="num">03</span><span class="it">Tanks &amp; shafts</span><span class="ic">More than 120 shafts designed · 2 projects + drawings</span></a></li><li><a href="#bim"><span class="num">04</span><span class="it">BIM management</span><span class="ic">Coordination and model delivery</span></a></li></ol></nav>
+</header>
+
+<style>
+/* Base (sem fixação): coluna simples, tudo visível. Usada em telas estreitas e com movimento reduzido. */
+.proj,.gal{padding:clamp(40px,8vw,96px) clamp(16px,5vw,72px);border-top:2px solid var(--ink);scroll-margin-top:46px}
+.gal>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.gal .lead{max-width:none;margin-top:18px;margin-bottom:28px}
+.gal .lead span{display:block;max-width:64ch}
+.prints{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.prints figure{margin:0;background:#222830;border:1px solid var(--ink);display:flex;flex-direction:column}
+.prints img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.prints figcaption{font:400 .72rem/1.35 var(--mono);color:#c9d3dc;padding:10px 12px;border-top:1px solid #3a4450}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.note{border:1.5px solid var(--ink);background:var(--sheet);padding:22px 22px 18px}
+.note h3{font:700 1.7rem/1 var(--display);text-transform:uppercase;margin:6px 0 14px}
+.note .eyebrow{margin:0}
+.note ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.note li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.4}
+.stat{padding:clamp(36px,6vw,72px) clamp(16px,5vw,72px);border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.stat b{font:700 clamp(4rem,13vw,10rem)/.85 var(--display);color:var(--accent)}
+.stat span{font:600 clamp(1.4rem,3vw,2.4rem)/1.05 var(--display);text-transform:uppercase;max-width:16ch}
+.stage{display:grid;gap:28px;max-width:1100px;margin:0 auto}
+.eyebrow{font:500 .8rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.phead h2{font-size:clamp(2.6rem,7vw,5.4rem)}
+.hero{justify-self:center;width:min(100%,calc(62vh * var(--ar)));transform-origin:50% 50%;will-change:transform}
+.hero img{width:100%}
+.desc{max-width:62ch}
+.desc p{margin:0 0 14px}
+.lead{font-size:1.22rem;line-height:1.42;font-weight:500;text-wrap:pretty}
+.facts{margin:20px 0 0;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.facts dt{font:500 .74rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.facts dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:16px 0 0}
+.tags li{font:500 .72rem/1 var(--mono);border:1px solid var(--ink);padding:6px 8px;text-transform:uppercase;letter-spacing:.05em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fig{appearance:none;border:1px solid var(--line);background:var(--sheet);padding:10px;margin:0;cursor:zoom-in;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;text-align:left;color:inherit;font:inherit;min-width:0}
+.fig:hover{border-color:var(--accent)}
+.fig{overflow:hidden}
+.fig-img{position:relative;min-height:0;height:150px}
+.fig-img img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain}
+.fig-cap{font:400 .7rem/1.35 var(--mono);color:var(--mute)}
+
+/* Modo fixado: ativado por script em telas largas. O script escreve transform e opacity direto, com a rolagem suavizada. */
+.pin .proj{height:360vh;padding:0}
+.pin .stage{position:sticky;top:46px;height:calc(100vh - 46px);max-width:none;display:block;overflow:hidden}
+.pin .phead{position:absolute;left:4vw;top:3.2vh;z-index:3;max-width:70vw}
+.pin .phead h2{font-size:clamp(2.6rem,min(6.2vw,11vh),6.4rem)}
+.pin .hero{--dir:-1;position:absolute;left:50%;top:57%;z-index:2;width:min(78vw,calc(72vh * var(--ar)));
+  transform:translate(-50%,-50%) scale(.38);backface-visibility:hidden}
+.pin .flip .hero{--dir:1}
+.pin .desc{position:absolute;top:17vh;bottom:4vh;right:4vw;width:min(41vw,560px);display:flex;flex-direction:column;justify-content:center;
+  opacity:0;z-index:3;will-change:transform,opacity}
+.pin .flip .desc{right:auto;left:4vw}
+.pin .desc{font-size:clamp(.86rem,min(1.15vw,2.05vh),1.06rem)}
+.pin .lead{font-size:1.2em}
+.pin .figs{position:absolute;left:3vw;width:46vw;top:50vh;bottom:3.5vh;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.2vh 1vw;z-index:2;
+  pointer-events:none}
+.pin .flip .figs{left:auto;right:3vw}
+.pin .figs.on{pointer-events:auto}
+.pin .fig{opacity:0;transform-origin:50% 100%;padding:1vh .8vw;background:var(--sheet);will-change:transform,opacity}
+.pin .fig{min-height:0}
+.pin .fig-img{height:auto}
+.m3d{aspect-ratio:1.6;position:relative}
+.m3d canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.m3d.drag canvas{cursor:grabbing}
+.m3d-hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:500 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);pointer-events:none;white-space:nowrap}
+.m3d:not(.ready) .m3d-hint::before{content:"Loading 3D model · "}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:14px 0 0;font:400 .72rem/1.2 var(--mono);color:var(--mute)}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;display:block;background:var(--c)}
+.pin .proj.nofigs{height:270vh}
+.pin .gal .phead{position:static;max-width:1240px}
+.rail{display:none}
+.pin .rail{display:flex;flex-direction:column;gap:2px;position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:5}
+.rail a{font:500 .62rem/1 var(--mono);text-decoration:none;color:var(--mute);padding:3px 4px;border-right:2px solid var(--line);text-align:right}
+.rail a{display:none}.rail a.inpane{display:block}
+.rail a.cur{color:var(--accent);border-right-color:var(--accent)}
+</style>
+<main>
+<div class="pane on" id="pane-steel">
+<section class="proj  nofigs" id="school-structure-1" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">01</span> Steel structure · Building</p>
+      <h2>School structure I</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-02.json"><canvas role="img" aria-label="3D analysis model of the School structure I structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Steel structure for a building’s walkways: plate girders and solid-web columns with a trussed system, repeated from the 6th to the 13th floor and checked along two frame axes.</p>
+      <p>The STRAP 2023 model carries self-weight, the concrete slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. Checks cover member resistance, buckling restraints and serviceability deflections.</p>
+      <dl class="facts"><div><dt>Floors</dt><dd>6th to 13th</dd></div><div><dt>Sections</dt><dd>CS, CVS and W (W530×72, W410×46.1)</dd></div><div><dt>Max. deflection, SLS 1</dt><dd>18.73 mm on Axis 2</dd></div><div><dt>Steel rate</dt><dd>about 135 kg/m² of floor area</dd></div><div><dt>Steel mass</dt><dd>about 240 t over 1,800 m² (8 levels)</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs" id="school-structure-2" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">02</span> Steel structure · Building</p>
+      <h2>School structure II</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-01.json"><canvas role="img" aria-label="3D analysis model of the School structure II structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Building frame of rolled W beams on circular tube columns, with a floor level and a roof grid above it.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 55 × 25 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 180 members</dd></div><div><dt>Main sections</dt><dd>W410×38.8, W410×46.1, W530×92, tube 273×9.3</dd></div><div><dt>Steel rate</dt><dd>about 25 kg/m² of floor area</dd></div><div><dt>Steel mass</dt><dd>about 79 t over 2,900 m² (3 levels)</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs" id="multi-storey-building-1" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">03</span> Steel structure · Building</p>
+      <h2>Multi-storey building I</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-08.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building I structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Multi-storey steel building frame: welded VS girders and rolled W beams on a regular column grid, about 40 m tall.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 40 × 25 m</dd></div><div><dt>Height</dt><dd>about 40 m</dd></div><div><dt>Members</dt><dd>about 420 members</dd></div><div><dt>Main sections</dt><dd>VS600×95, VS800×111, W360, W250</dd></div><div><dt>Steel rate</dt><dd>about 270 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 290 t over 1,000 m² (multi-storey)</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs" id="multi-storey-building-2" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">04</span> Steel structure · Building</p>
+      <h2>Multi-storey building II</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-09.json"><canvas role="img" aria-label="3D analysis model of the Multi-storey building II structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">A second sector of the same building: a multi-storey frame of rolled W beams, about 45 m tall.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 60 × 35 m</dd></div><div><dt>Height</dt><dd>about 45 m</dd></div><div><dt>Members</dt><dd>about 1,300 members</dd></div><div><dt>Main sections</dt><dd>W250, W360, W410, W610×101</dd></div><div><dt>Steel rate</dt><dd>about 325 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 650 t over 2,000 m² (multi-storey)</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs" id="crown" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">05</span> Steel structure · Façade</p>
+      <h2>Roof crown</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-03.json"><canvas role="img" aria-label="3D perspective of the roof crown structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Steel façade frame at the top of the building. A ring of cantilevered beams on solid-web columns, exposed to wind all the way around.</p>
+      <p>Wind governs the design: a dynamic pressure of 1.22 kN/m², with pressure coefficients up to 2.0 on the cantilevered parts and 0.80 elsewhere on the roof. Finishes and roofing add 0.50 kN/m² and live load 0.25 kN/m².</p>
+      <dl class="facts"><div><dt>Purpose</dt><dd>Façade crown frame</dd></div><div><dt>Steel</dt><dd>ASTM A36, E7018 and E6013 electrodes</dd></div><div><dt>Wind pressure</dt><dd>1.22 kN/m²</dd></div><div><dt>Steel rate</dt><dd>about 95 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 160 t over 1,700 m²</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>Wind</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs" id="facade-frame" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">06</span> Steel structure · Façade</p>
+      <h2>Facade frame</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-04.json"><canvas role="img" aria-label="3D analysis model of the Facade frame structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Steel facade frame on H-section columns with W beams and cold-formed secondary members, plus a lower wing in cold-formed trusses.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 20 × 10 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 210 members</dd></div><div><dt>Main sections</dt><dd>Ue 200×75, Ue 150×60, W250, W310, HP200</dd></div><div><dt>Steel rate</dt><dd>about 80 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 16 t over 190 m² (multi-storey)</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs" id="pergola" style="--ar:1.5629">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">07</span> Steel structure · Roof</p>
+      <h2>Pergola</h2>
+    </header>
+    <div class="hero"><img src="img/pergola.webp" alt="3D perspective of the pergola structure" width="1280" height="819" decoding="async"></div>
+    <div class="desc">
+      <p class="lead">Steel roof of solid-web beams and columns supporting a waterproofed concrete slab.</p>
+      <p>The beam grid takes the slab weight, 3.00 kN/m² of finishes including waterproofing and 1.00 kN/m² of live load. Utilisation ratios were taken member by member for ULS and for excessive deflection.</p>
+      <dl class="facts"><div><dt>Purpose</dt><dd>Support for a waterproofed slab</dd></div><div><dt>Steel</dt><dd>ASTM A36, cold-formed and rolled I sections</dd></div><div><dt>Dead load</dt><dd>3.00 kN/m²</dd></div><div><dt>Codes</dt><dd>NBR 8800 · 6123 · 6120</dd></div></dl>
+      
+      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>ULS / SLS</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs" id="truss-roof" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">08</span> Steel structure · Roof</p>
+      <h2>Truss roof</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-10.json"><canvas role="img" aria-label="3D analysis model of the Truss roof structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Steel roof in cold-formed channel trusses and purlins on rolled H-section columns.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 25 × 20 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 1,100 members</dd></div><div><dt>Main sections</dt><dd>U 50×25, U 100×40, Ue 150×60, W200, HP250</dd></div><div><dt>Steel rate</dt><dd>about 45 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 24 t over 530 m²</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs" id="light-steel" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">09</span> Steel structure · Cold-formed</p>
+      <h2>Light-steel building</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-05.json"><canvas role="img" aria-label="3D analysis model of the Light-steel building structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Large light-steel building made almost entirely of cold-formed channels, with stepped roof levels over a footprint of about 120 × 70 m.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 120 × 70 m</dd></div><div><dt>Height</dt><dd>about 10 m</dd></div><div><dt>Members</dt><dd>about 3,500 members</dd></div><div><dt>Main sections</dt><dd>U 140×40, Ue 75×40, U 140×60, Ue 200×75</dd></div><div><dt>Steel rate</dt><dd>about 20 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 130 t over 7,400 m²</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs" id="platform" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">10</span> Steel structure · Industrial</p>
+      <h2>Industrial platform</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-07.json"><canvas role="img" aria-label="3D analysis model of the Industrial platform structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Industrial towers linked by an inclined gallery, in rolled W sections braced with double angles, about 30 m tall.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 45 × 35 m</dd></div><div><dt>Height</dt><dd>about 30 m</dd></div><div><dt>Members</dt><dd>about 1,800 members</dd></div><div><dt>Main sections</dt><dd>W150, W200, W360×64, U 200×80, 2L 2&quot;</dd></div><div><dt>Steel rate</dt><dd>about 325 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 220 t over 690 m² (multi-level)</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs" id="warehouse-1" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">11</span> Steel structure · Warehouse</p>
+      <h2>Warehouse 1</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-11.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 1 structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Warehouse complex of welded I frames with double-angle trusses and Z purlins. It was modelled in two parts, joined here, and runs for about 310 m.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 310 × 90 m</dd></div><div><dt>Height</dt><dd>about 35 m</dd></div><div><dt>Members</dt><dd>about 8,100 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×350, W310×44.5, 2L 3&quot;×1/4&quot;, Z 290</dd></div><div><dt>Steel rate</dt><dd>about 60 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 1,300 t over 22,000 m²</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs" id="warehouse-14" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">12</span> Steel structure · Warehouse</p>
+      <h2>Warehouse 14</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-12.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 14 structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Warehouse bay of welded I frames and rolled W beams, with Z purlins and rod bracing.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 40 × 20 m</dd></div><div><dt>Height</dt><dd>about 15 m</dd></div><div><dt>Members</dt><dd>about 480 members</dd></div><div><dt>Main sections</dt><dd>Welded I 600×400, W410, W460, Z 290, U 200×80</dd></div><div><dt>Steel rate</dt><dd>about 85 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 67 t over 800 m²</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs" id="warehouse-15" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">13</span> Steel structure · Warehouse</p>
+      <h2>Warehouse 15</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-13.json"><canvas role="img" aria-label="3D analysis model of the Warehouse 15 structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Long, narrow warehouse bay: welded VS frames at regular spacing, Z purlins and girts, and cross-bracing in angles and rods.</p>
+      
+      <dl class="facts"><div><dt>Footprint</dt><dd>about 75 × 20 m</dd></div><div><dt>Height</dt><dd>about 20 m</dd></div><div><dt>Members</dt><dd>about 650 members</dd></div><div><dt>Main sections</dt><dd>VS650×80, W410×38.8, Z 290, 2Ue 250×100</dd></div><div><dt>Steel rate</dt><dd>about 40 kg/m² of plan area</dd></div><div><dt>Steel mass</dt><dd>about 58 t over 1,400 m²</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li><li><i style="--c:#93a1b0"></i>Cold-formed sections</li><li><i style="--c:#d08a2e"></i>Bracing, angles and rods</li></ul>
+      <ul class="tags"><li>STRAP</li><li>Steel</li><li>3D model</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj flip nofigs" id="pipe-bridge" style="--ar:1.2495">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">14</span> Steel structure · Water infrastructure</p>
+      <h2>Pipe bridge</h2>
+    </header>
+    <div class="hero"><img src="img/truss.webp" alt="Perspective of the pipe bridge truss model" width="1182" height="946" decoding="async"></div>
+    <div class="desc">
+      <p class="lead">Steel space truss carrying a 600 mm water main over a stream, with a service walkway and root-pile foundations next to a railway.</p>
+      <p>The full pipe weighs 0.43 tf/m and rests on saddles every 5.40 m. Basic wind speed of 45 m/s and 1.5 kN/m² on the walkway. Each base sits on one 250 mm root pile, 8 m long, reinforced for the horizontal load and for a 15 cm construction eccentricity.</p>
+      <dl class="facts"><div><dt>Water main</dt><dd>Ø 600 mm</dd></div><div><dt>Steel</dt><dd>ASTM A572 Gr. 50 and A36</dd></div><div><dt>Deflection</dt><dd>6.20 mm (L/2322)</dd></div><div><dt>Foundation</dt><dd>1 root pile Ø 250 mm × 8 m per base</dd></div></dl>
+      
+      <ul class="tags"><li>Cypecad</li><li>Steel</li><li>Root piles</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section></div>
+<div class="pane" id="pane-bridges">
+<section class="proj  nofigs" id="footbridge" style="--ar:1.6000">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">01</span> Steel structure · Footbridge</p>
+      <h2>Three-level footbridge</h2>
+    </header>
+    <div class="hero m3d" data-model="models/model-06.json"><canvas role="img" aria-label="3D analysis model of the three-level footbridge structure"></canvas><span class="m3d-hint">Drag to rotate</span></div>
+    <div class="desc">
+      <p class="lead">Three-level trussed footbridge linking two building blocks, with concrete slabs on steel beams and about 65 m along its largest dimension.</p>
+      <p>Wind to NBR 6123:2023, Class C and Category III, also applied during the construction stage. Each level takes 3.00 kN/m² of slab, 2.00 kN/m² of finishes and 3.00 kN/m² of live load. The top level carries planters in strips of 8 to 20 kN/m².</p>
+      <dl class="facts"><div><dt>Largest dimension</dt><dd>about 65 m</dd></div><div><dt>Levels</dt><dd>3, the top one landscaped</dd></div><div><dt>System</dt><dd>Trusses on axes K and M</dd></div><div><dt>Steel rate</dt><dd>about 115 kg/m² of floor area</dd></div><div><dt>Steel mass</dt><dd>about 360 t over 3,100 m² (3 levels)</dd></div></dl>
+      <ul class="legend"><li><i style="--c:#1b2a3a"></i>Columns</li><li><i style="--c:#2f5fb3"></i>Beams</li></ul>
+      <ul class="tags"><li>STRAP 2023</li><li>Steel</li><li>Construction stage</li><li>NBR 8800</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="gal" id="bridge-drawings">
+  <header class="phead"><p class="eyebrow"><span class="num">02</span> Reinforced concrete · Bridges</p><h2>Bridge drawings</h2></header>
+  <p class="lead"><span>Examples from bridge projects: foundation layout, substructure, deck plan and abutment details. Project and client data have been removed from the drawings.</span></p>
+  <div class="prints"><figure><img src="img/print-9.webp" alt="Foundation layout, substructure and deck plan" loading="lazy"><figcaption>Foundation layout, substructure and deck plan</figcaption></figure><figure><img src="img/print-10.webp" alt="Abutment details" loading="lazy"><figcaption>Abutment details</figcaption></figure></div>
+</section></div>
+<div class="pane" id="pane-tanks"><div class="stat"><b>120+</b><span>pumping-station shafts designed</span></div>
+<section class="gal" id="tank-drawings">
+  <header class="phead"><p class="eyebrow"><span class="num">01</span> Reinforced concrete · Sanitation</p><h2>Tanks and shafts</h2></header>
+  <p class="lead"><span>A range of tanks and shafts: pumping stations with several circular shafts, deep shaft walls, cover slabs, and a ground tank on a pile grid with a domed roof. Project and client data have been removed from the drawings.</span></p>
+  <div class="prints"><figure><img src="img/print-1.webp" alt="Pumping station with three shafts, plan views" loading="lazy"><figcaption>Pumping station with three shafts, plan views</figcaption></figure><figure><img src="img/print-6.webp" alt="Circular tank base slab on a pile grid, plan" loading="lazy"><figcaption>Circular tank base slab on a pile grid, plan</figcaption></figure><figure><img src="img/print-7.webp" alt="Circular tank, pile layout plan" loading="lazy"><figcaption>Circular tank, pile layout plan</figcaption></figure><figure><img src="img/print-8.webp" alt="Ground tank with a domed roof on piles, section" loading="lazy"><figcaption>Ground tank with a domed roof on piles, section</figcaption></figure><figure><img src="img/print-2.webp" alt="Pumping station, sections" loading="lazy"><figcaption>Pumping station, sections</figcaption></figure><figure><img src="img/print-3.webp" alt="Shaft reinforcement" loading="lazy"><figcaption>Shaft reinforcement</figcaption></figure><figure><img src="img/print-4.webp" alt="Deep shaft wall reinforcement" loading="lazy"><figcaption>Deep shaft wall reinforcement</figcaption></figure><figure><img src="img/print-5.webp" alt="Cover slab and beam reinforcement" loading="lazy"><figcaption>Cover slab and beam reinforcement</figcaption></figure></div>
+</section>
+<section class="proj flip nofigs" id="pumping-station-1" style="--ar:0.6393">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">02</span> Reinforced concrete · Sanitation</p>
+      <h2>Pumping station I</h2>
+    </header>
+    <div class="hero"><img src="img/shaft-a.webp" alt="Three-dimensional model of the pumping station" width="684" height="1070" decoding="async"></div>
+    <div class="desc">
+      <p class="lead">Sewage pumping station in a circular reinforced concrete shaft, with an internal antechamber wall, base slab and a grid of roof beams.</p>
+      <p>Finite element shell model with two load hypotheses and six ultimate combinations. For each element: peak forces and moments, required reinforcement per face and direction, and crack width checks.</p>
+      <dl class="facts"><div><dt>Elements</dt><dd>Circular wall, wall 1, slabs and beams</dd></div><div><dt>Peak axial force</dt><dd>−70.11 tf/m in the circular wall</dd></div><div><dt>Peak moment</dt><dd>−30.46 tf·m/m in the base slab</dd></div><div><dt>Code</dt><dd>NBR 6118:2014</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
+      
+      <ul class="tags"><li>Finite elements</li><li>Reinforced concrete</li><li>Cracking</li></ul>
+    </div>
+    
+  </div>
+</section>
+<section class="proj  nofigs" id="pumping-station-2" style="--ar:1.8405">
+  <div class="stage">
+    <header class="phead">
+      <p class="eyebrow"><span class="num">03</span> Reinforced concrete · Sanitation</p>
+      <h2>Pumping station II</h2>
+    </header>
+    <div class="hero"><img src="img/shaft-b.webp" alt="Section of the pump well with soil and water pressures" width="1292" height="702" decoding="async"></div>
+    <div class="desc">
+      <p class="lead">Pumping station with three circular concrete shafts (pump well, grit chamber and inlet), designed with the classical theories for tanks.</p>
+      <p>Walls designed with Timoshenko’s theory and the Hangan-Soare method, under soil pressure, internal and external water pressure and ground surcharge. Roofs and base slabs treated as circular plates, with minimum reinforcement governing in most elements.</p>
+      <dl class="facts"><div><dt>Shafts</dt><dd>Pump well, grit chamber and inlet</dd></div><div><dt>Concrete</dt><dd>fck = 40 MPa, CA-50 steel</dd></div><div><dt>Soil</dt><dd>ka = 0.40</dd></div><div><dt>Surcharge</dt><dd>5 kN/m² on slab and ground</dd></div><div><dt>Track record</dt><dd>More than 120 shafts designed</dd></div></dl>
+      
+      <ul class="tags"><li>Hangan-Soare</li><li>Timoshenko</li><li>Reinforced concrete</li></ul>
+    </div>
+    
+  </div>
+</section></div>
+<div class="pane" id="pane-bim">
+<section class="gal" id="bim-management">
+  <header class="phead"><p class="eyebrow"><span class="num">01</span> BIM · Coordination</p><h2>BIM management</h2></header>
+  <p class="lead"><span>Beyond design, I have coordinated models, deliveries and teams. Project and client data are left out.</span></p>
+  <div class="notes"><article class="note"><p class="eyebrow">Infrastructure · Revit</p><h3>Port, basic design</h3><ul><li>Managed the deliveries of Revit and CAD files for a port at basic-design stage</li><li>Revit models of bridges and of structural blocks</li></ul></article><article class="note"><p class="eyebrow">Building · Sanitary systems</p><h3>Hospital, over 10,000 m²</h3><ul><li>Led the sewage design, coordinating a team of interns</li><li>Modelled the plumbing in Revit and built the federated model with the architecture</li><li>Used the federated model for clash detection between the two disciplines</li></ul></article><article class="note"><p class="eyebrow">University outreach</p><h3>BIM implementation programme</h3><ul><li>Founded and led a programme that brought BIM into small firms, with a team of 22</li><li>BIM maturity assessment using a matrix based on LOD</li></ul></article></div>
+</section></div>
+
+</main>
+<button class="totop" id="totop" type="button"><i aria-hidden="true"></i><span>Back to top</span></button>
+<nav class="rail" aria-label="Project navigation"><a href="#school-structure-1" title="School structure I"><span>01</span></a><a href="#school-structure-2" title="School structure II"><span>02</span></a><a href="#multi-storey-building-1" title="Multi-storey building I"><span>03</span></a><a href="#multi-storey-building-2" title="Multi-storey building II"><span>04</span></a><a href="#crown" title="Roof crown"><span>05</span></a><a href="#facade-frame" title="Facade frame"><span>06</span></a><a href="#pergola" title="Pergola"><span>07</span></a><a href="#truss-roof" title="Truss roof"><span>08</span></a><a href="#light-steel" title="Light-steel building"><span>09</span></a><a href="#platform" title="Industrial platform"><span>10</span></a><a href="#warehouse-1" title="Warehouse 1"><span>11</span></a><a href="#warehouse-14" title="Warehouse 14"><span>12</span></a><a href="#warehouse-15" title="Warehouse 15"><span>13</span></a><a href="#pipe-bridge" title="Pipe bridge"><span>14</span></a><a href="#footbridge" title="Three-level footbridge"><span>01</span></a><a href="#pumping-station-1" title="Pumping station I"><span>01</span></a><a href="#pumping-station-2" title="Pumping station II"><span>02</span></a></nav>
+
+<style>
+footer{border-top:2px solid var(--ink);padding:28px clamp(16px,5vw,72px) 40px;font:400 .78rem/1.5 var(--mono);color:var(--mute);background:var(--paper)}
+</style>
+<footer>3D models derived from the analysis models. For confidentiality, model geometry has been slightly altered, figures are rounded, and project and client names are omitted. Steel rates are estimates from those models: member weight only, without connections, over the area measured from the model. Data taken from each project’s calculation report or model.</footer>
+
+
+<script>
+(function(){
+  var root=document.documentElement, main=document.querySelector('main');
+  var secs=[].map.call(document.querySelectorAll('.proj'),function(s){
+    var h=s.querySelector('.hero');
+    return {el:s,hero:h,desc:s.querySelector('.desc'),figs:s.querySelector('.figs'),
+      fig:[].slice.call(s.querySelectorAll('.fig')),flip:s.classList.contains('flip'),on:null,last:'',
+      pane:s.closest('.pane').id.slice(5),url:h.dataset.model||'',cv:h.querySelector('canvas'),st:0,chunks:null,half:null,uy:0,up:0,dirty:false,k3:''};
+  });
+
+  /* ---- Visualizador 3D: um único contexto WebGL fora da tela, copiado para o canvas de cada projeto ---- */
+  var glc=document.createElement('canvas'), gl=null, uR, uS, uC, glOK=null;
+  var COL=[[.105,.165,.227],[.184,.373,.702],[.576,.631,.69],[.816,.541,.18]];
+  function initGL(){
+    if(glOK!==null) return glOK;
+    gl=glc.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
+    if(!gl) return glOK=false;
+    function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s}
+    var p=gl.createProgram();
+    gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nlayout(location=0) in vec3 a;uniform mat3 uR;uniform vec3 uS;out vec3 vp;void main(){vec3 p=uR*a;vp=p;gl_Position=vec4(p*uS,1.);}'));
+    gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;in vec3 vp;uniform vec3 uC;out vec4 o;void main(){vec3 n=normalize(cross(dFdx(vp),dFdy(vp)));float d=abs(dot(n,normalize(vec3(.3,.75,.6))));o=vec4(uC*(.5+.62*d)+.05*d,1.);}'));
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS)) return glOK=false;
+    gl.useProgram(p); uR=gl.getUniformLocation(p,'uR'); uS=gl.getUniformLocation(p,'uS'); uC=gl.getUniformLocation(p,'uC');
+    gl.enable(gl.DEPTH_TEST); gl.clearColor(0,0,0,0);
+    return glOK=true;
+  }
+  function bytes(b64){var s=atob(b64),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=s.charCodeAt(i);return u.buffer}
+  function load(o){
+    o.st=1;
+    if(!initGL()){o.st=-1;o.hero.querySelector('.m3d-hint').textContent='3D view needs WebGL 2';return}
+    fetch(o.url).then(function(r){return r.json()}).then(function(d){
+      o.half=d.half;
+      o.chunks=d.chunks.map(function(c){
+        var vao=gl.createVertexArray(); gl.bindVertexArray(vao);
+        var vb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,new Int16Array(bytes(c.p)),gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,3,gl.SHORT,true,0,0);
+        var ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(bytes(c.i)),gl.STATIC_DRAW);
+        return {vao:vao,groups:c.groups};
+      });
+      gl.bindVertexArray(null);
+      o.st=2; o.dirty=true; o.hero.classList.add('ready'); kick();
+    }).catch(function(){o.st=-1;o.hero.querySelector('.m3d-hint').textContent='Could not load the 3D model'});
+  }
+  function render(o,yaw,pitch){
+    var cv=o.cv, dpr=Math.min(devicePixelRatio||1,2), w=Math.round(cv.clientWidth*dpr), h=Math.round(cv.clientHeight*dpr);
+    if(w<2||h<2) return;
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+    if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h}
+    gl.viewport(0,0,w,h); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    var c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+    gl.uniformMatrix3fv(uR,false,[c,s*sp,-s*cp, 0,cp,sp, s,-c*sp,c*cp]);
+    /* enquadramento constante ao longo do giro: raio horizontal da caixa e altura projetada */
+    var rh=Math.hypot(o.half[0],o.half[2]), ey=o.half[1]*cp+rh*Math.abs(sp), asp=w/h;
+    var k=.93*Math.min(asp/rh,1/ey);
+    gl.uniform3f(uS,k/asp,k,-.45);
+    for(var i=0;i<o.chunks.length;i++){
+      var ch=o.chunks[i]; gl.bindVertexArray(ch.vao);
+      for(var j=0;j<ch.groups.length;j++){var g=ch.groups[j],cc=COL[g[0]];gl.uniform3f(uC,cc[0],cc[1],cc[2]);gl.drawElements(gl.TRIANGLES,g[2],gl.UNSIGNED_SHORT,g[1]*2)}
+    }
+    var ctx=cv.getContext('2d'); ctx.clearRect(0,0,w,h); ctx.drawImage(glc,0,0);
+  }
+  function view3d(o,q){
+    if(!o.url||o.st<0) return;
+    if(o.st===0){load(o);return}
+    if(o.st!==2) return;
+    var yaw=.55+q*4.2+o.uy, pitch=Math.max(-.2,Math.min(1.2,.42+o.up));
+    var key=yaw.toFixed(3)+pitch.toFixed(3)+o.cv.clientWidth;
+    if(key===o.k3&&!o.dirty) return;
+    o.k3=key; o.dirty=false; render(o,yaw,pitch);
+  }
+  secs.forEach(function(o){
+    if(!o.cv) return;
+    var d=null;
+    o.cv.addEventListener('pointerdown',function(e){d={x:e.clientX,y:e.clientY,uy:o.uy,up:o.up};o.cv.setPointerCapture(e.pointerId);o.hero.classList.add('drag')});
+    o.cv.addEventListener('pointermove',function(e){if(!d)return;o.uy=d.uy+(e.clientX-d.x)*.008;o.up=Math.max(-.6,Math.min(.8,d.up+(e.clientY-d.y)*.006));o.dirty=true;kick()});
+    function end(){d=null;o.hero.classList.remove('drag')}
+    o.cv.addEventListener('pointerup',end); o.cv.addEventListener('pointercancel',end);
+  });
+  var rail=[].slice.call(document.querySelectorAll('.rail a'));
+  var rm=matchMedia('(prefers-reduced-motion: reduce)');
+  var pinned=false, sy=scrollY, raf=0, t0=0, curIdx=-2, act='steel', B=46;
+  function cl(x){return x<0?0:x>1?1:x}
+  function ez(x){x=cl(x);return x*x*(3-2*x)}
+  function clear(o){
+    [o.hero,o.desc].concat(o.fig).forEach(function(n){n.style.transform='';n.style.opacity=''});
+    o.last='';
+  }
+  function mode(){
+    pinned=!rm.matches && innerWidth>=960 && innerHeight>=600;
+    root.classList.toggle('pin',pinned);
+    secs.forEach(clear);
+    sy=scrollY; kick();
+  }
+  function frame(now){
+    raf=0;
+    /* rolagem suavizada: o valor segue a posição real com amortecimento, independente da taxa de quadros */
+    var dt=Math.min(64,now-(t0||now)); t0=now;
+    var target=scrollY, k=1-Math.exp(-dt/95);
+    sy+=(target-sy)*(dt?k:1);
+    if(Math.abs(target-sy)<.4) sy=target;
+    var vh=innerHeight, vw=innerWidth, base=main.offsetTop, cur=-1;
+    for(var i=0;i<secs.length;i++){
+      var o=secs[i]; if(o.pane!==act) continue;
+      var top=base+o.el.offsetTop, h=o.el.offsetHeight;
+      if(top-target<vh*.5 && top+h-target>vh*.5) cur=i;
+      if(o.url && o.st===0 && top-sy<vh*3 && top+h-sy>-vh) load(o);   /* carrega o modelo um pouco antes */
+      if(top-sy>vh*1.2 || top+h-sy<-vh*.2) continue;      /* fora da tela: não toca */
+      view3d(o, rm.matches ? .25 : cl((sy-top+vh)/(h+vh)));
+      if(pinned){
+        var p=cl((sy-top+B)/(h-vh+B)), e=cl((vh-(top-sy))/vh);
+        var nf=!o.fig.length, g=ez(.45*e+.55*cl(p/(nf?.26:.2))), sp=ez((p-(nf?.36:.27))/(nf?.34:.25)), m=nf?0:ez((p-.66)/.22);
+        var key=g.toFixed(3)+sp.toFixed(3)+m.toFixed(3);
+        if(key===o.last) continue; o.last=key;
+        var sc=(.38+.62*g)*(1-.4*sp)*(1-.4*m), dir=o.flip?1:-1;
+        o.hero.style.transform='translate(-50%,-50%) translate3d('+(dir*.24*vw*sp).toFixed(1)+'px,'+(-.25*vh*m).toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
+        o.desc.style.opacity=sp.toFixed(3);
+        o.desc.style.transform='translate3d('+(-dir*(1-sp)*.07*vw).toFixed(1)+'px,0,0)';
+        for(var j=0;j<o.fig.length;j++){
+          var mj=ez((m-j*.08)/(1-.24));                 /* entrada escalonada */
+          o.fig[j].style.opacity=mj.toFixed(3);
+          o.fig[j].style.transform='translate3d(0,'+((1-mj)*.1*vh).toFixed(1)+'px,0) scale('+(.6+.4*mj).toFixed(4)+')';
+        }
+        var on=m>.6; if(on!==o.on&&o.figs){o.on=on;o.figs.classList.toggle('on',on)}
+      }else if(!rm.matches){
+        /* telas estreitas: a imagem cresce ao entrar e encolhe ao sair */
+        var c=(base+o.el.offsetTop+o.hero.offsetTop+o.hero.offsetHeight/2-sy-vh/2)/vh;
+        o.hero.style.transform='scale('+(1-.34*cl(Math.abs(c)*1.25)).toFixed(4)+')';
+      }
+    }
+    var ch=target>vh*.25; if(ch!==cueOff){cueOff=ch;cue.classList.toggle('hide',ch)}
+    var st=target>vh*.8; if(st!==topOn){topOn=st;totop.classList.toggle('show',st)}
+    if(cur!==curIdx){curIdx=cur;rail.forEach(function(a,i){a.classList.toggle('cur',i===cur)})}
+    if(sy!==target || secs.some(function(o){return o.dirty&&o.st===2})) raf=requestAnimationFrame(frame); else t0=0;
+  }
+  var totop=document.getElementById('totop'), topOn=false;
+  var cue=document.querySelector('.cue'), cueOff=false;
+  totop.addEventListener('click',function(){scrollTo({top:0,behavior:rm.matches?'auto':'smooth'})});
+  function kick(){if(!raf) raf=requestAnimationFrame(frame)}
+  addEventListener('scroll',kick,{passive:true});
+  addEventListener('resize',mode);
+  addEventListener('load',function(){secs.forEach(function(o){o.last=''});kick()});
+  if(rm.addEventListener) rm.addEventListener('change',mode);
+  /* ---- Abas: cada aba é um painel; o endereço (#steel, #bridges, #tanks ou o id de um projeto) escolhe o painel ---- */
+  var panes=[].slice.call(document.querySelectorAll('.pane')), tabl=[].slice.call(document.querySelectorAll('.tabs a, .cards a'));
+  function show(id){
+    act=id;
+    panes.forEach(function(p){p.classList.toggle('on',p.id==='pane-'+id)});
+    tabl.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.classList.add('seen')});
+    secs.forEach(function(o,i){clear(o);o.k3='';o.dirty=o.st===2;rail[i].classList.toggle('inpane',o.pane===id)});
+    curIdx=-2; sy=scrollY; kick();
+  }
+  function route(first){
+    var h=location.hash.slice(1), el=h&&document.getElementById(h), pane=null;
+    if(document.getElementById('pane-'+h)) pane=h;
+    else if(el&&el.closest('.pane')) pane=el.closest('.pane').id.slice(5);
+    if(!pane){ if(first) show(act); return }
+    show(pane);
+    var y=(el&&el.closest('.pane')) ? el.getBoundingClientRect().top+scrollY-B : main.offsetTop-B;
+    scrollTo({top:y,behavior:'auto'}); sy=y; kick();
+  }
+  addEventListener('hashchange',function(){route(false)});
+  tabl.forEach(function(a){a.addEventListener('click',function(){if(location.hash===a.getAttribute('href')) route(false)})});
+  mode(); route(true);
+
+})();
+</script>
+</body>
+</html>
